@@ -1,0 +1,291 @@
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { SELECTED_WORKS, type WorkItem } from "@/data/content";
+import { ExpandableFullPage } from "./ExpandableFullPage";
+import { SevenXShowcase } from "./SevenXShowcase";
+
+export function SelectedWorks() {
+  const [activeWork, setActiveWork] = useState<WorkItem | null>(null);
+
+  useEffect(() => {
+    if (!activeWork) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveWork(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [activeWork]);
+
+  return (
+    <section id="work" className="bg-bg py-12 md:py-16">
+      <div className="mx-auto max-w-[1200px] px-6 md:px-10 lg:px-16">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
+          viewport={{ once: true, margin: "-100px" }}
+          className="mb-10 flex items-end justify-between gap-6 md:mb-14"
+        >
+          <div>
+            <div className="mb-4 flex items-center gap-3">
+              <span className="h-px w-8 bg-stroke" />
+              <span className="text-xs text-muted uppercase tracking-[0.3em]">
+                Trabalho Selecionado
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-text-primary">
+              Projetos com{" "}
+              <span className="font-display italic font-normal">propósito</span>
+            </h2>
+            <p className="mt-3 max-w-md text-sm md:text-base text-muted">
+              Estudos de caso reais — Hipromed, Henrietta&apos;s Cafe, SevenX
+              Gaming e Zestly — da pesquisa à implementação.
+            </p>
+          </div>
+
+          <a
+            href="#explorations"
+            className="group relative hidden md:inline-flex rounded-full transition-transform duration-300 hover:scale-105"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-[2px] rounded-full accent-gradient-animated opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            />
+            <span className="relative z-10 inline-flex items-center gap-2 rounded-full border border-stroke bg-surface px-5 py-2.5 text-sm text-text-primary transition-colors duration-300 group-hover:border-transparent">
+              <span>Ver laboratório visual</span>
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </span>
+          </a>
+        </motion.div>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6">
+          {SELECTED_WORKS.map((project, idx) => (
+            <motion.button
+              key={project.id}
+              type="button"
+              onClick={() => setActiveWork(project)}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.9,
+                delay: idx * 0.08,
+                ease: [0.25, 0.1, 0.25, 1],
+              }}
+              viewport={{ once: true, margin: "-80px" }}
+              className={`group relative overflow-hidden rounded-3xl border border-stroke bg-surface text-left aspect-[4/3] md:aspect-auto md:h-[420px] lg:h-[460px] ${project.colSpan}`}
+            >
+              <img
+                src={project.image}
+                alt={project.title}
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/90 via-bg/20 to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="halftone-overlay pointer-events-none absolute inset-0 opacity-20 mix-blend-multiply"
+              />
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-bg/75 p-6 opacity-0 backdrop-blur-lg transition-opacity duration-300 group-hover:opacity-100">
+                <span className="relative inline-flex rounded-full p-[2px] accent-gradient-animated shadow-lg">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-bg">
+                    <span>Ver case —</span>
+                    <span className="font-display italic text-base">
+                      {project.title}
+                    </span>
+                  </span>
+                </span>
+                <span className="text-xs uppercase tracking-[0.2em] text-text-primary/80">
+                  {project.highlightBadge}
+                </span>
+              </div>
+              <div className="pointer-events-none absolute bottom-5 left-6 right-6 flex flex-col gap-1 transition-opacity duration-300 group-hover:opacity-0">
+                <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.2em] text-[#89AACC]">
+                  <span>{project.category}</span>
+                  <span className="text-text-primary/70">{project.period}</span>
+                </div>
+                <span className="font-display italic text-2xl sm:text-3xl text-text-primary drop-shadow">
+                  {project.title}
+                </span>
+                <span className="line-clamp-1 text-xs sm:text-sm text-text-primary/75">
+                  {project.shortSummary}
+                </span>
+              </div>
+            </motion.button>
+          ))}
+        </div>
+      </div>
+      <AnimatePresence>
+        {activeWork && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setActiveWork(null);
+            }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-bg/88 p-3 sm:p-6 backdrop-blur-md"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeWork.title}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.96 }}
+              transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
+              className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-stroke bg-surface"
+            >
+              <div className="flex shrink-0 items-center justify-between border-b border-stroke bg-surface/95 px-6 py-4 backdrop-blur-md">
+                <div className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-muted">
+                  <span>{activeWork.category}</span>
+                  <span className="hidden sm:inline">·</span>
+                  <span className="hidden sm:inline text-text-primary/80">
+                    {activeWork.period}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveWork(null)}
+                  aria-label="Fechar case"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-bg/80 text-text-primary transition hover:bg-bg"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="overflow-y-auto">
+                <div className="aspect-[16/9] w-full overflow-hidden border-b border-stroke bg-bg">
+                  <img
+                    src={activeWork.image}
+                    alt={activeWork.title}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+
+                <div className="space-y-6 p-6 md:p-8">
+                  <div>
+                    <h3 className="font-display italic text-3xl sm:text-4xl md:text-5xl text-text-primary">
+                      {activeWork.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs uppercase tracking-[0.2em] text-muted">
+                      {activeWork.role} · {activeWork.client}
+                    </p>
+                    <p className="mt-4 text-sm md:text-base text-text-primary/85 leading-relaxed">
+                      {activeWork.summary}
+                    </p>
+                  </div>
+                  <div
+                    className={`grid grid-cols-2 gap-3 ${
+                      activeWork.metrics.length >= 4
+                        ? "sm:grid-cols-4"
+                        : "sm:grid-cols-2"
+                    }`}
+                  >
+                    {activeWork.metrics.map((m) => (
+                      <div
+                        key={m.label}
+                        className="rounded-2xl border border-stroke bg-bg/80 p-4"
+                      >
+                        <div className="font-display italic text-2xl sm:text-3xl text-[#89AACC]">
+                          {m.value}
+                        </div>
+                        <div className="mt-1 text-xs text-muted leading-snug">
+                          {m.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="rounded-2xl border border-stroke bg-bg/60 p-5">
+                    <span className="text-[11px] uppercase tracking-[0.25em] text-[#89AACC]">
+                      Contexto &amp; Desafio
+                    </span>
+                    <p className="mt-2 text-sm text-text-primary/85 leading-relaxed">
+                      {activeWork.challenge}
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-stroke bg-bg/60 p-5">
+                    <span className="text-[11px] uppercase tracking-[0.25em] text-[#89AACC]">
+                      Processo &amp; Solução
+                    </span>
+                    <ul className="mt-3 space-y-2.5">
+                      {activeWork.process.map((step, i) => (
+                        <li
+                          key={i}
+                          className="flex items-start gap-3 text-sm text-text-primary/85 leading-relaxed"
+                        >
+                          <span className="mt-0.5 font-display italic text-base text-[#89AACC]">
+                            0{i + 1}
+                          </span>
+                          <span>{step}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  {activeWork.gallery.length > 0 && (
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      {activeWork.gallery.map((imgUrl, idx) => (
+                        <div
+                          key={imgUrl}
+                          className="overflow-hidden rounded-2xl border border-stroke bg-bg aspect-[16/10]"
+                        >
+                          <img
+                            src={imgUrl}
+                            alt={`${activeWork.title} tela ${idx + 1}`}
+                            className="h-full w-full object-cover object-top"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {activeWork.fullHomeImage && (
+                    <ExpandableFullPage
+                      src={activeWork.fullHomeImage}
+                      alt={`Página inicial completa — ${activeWork.title}`}
+                    />
+                  )}
+                  {activeWork.id === "sevenx" && <SevenXShowcase />}
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-t border-stroke pt-5">
+                    <div className="flex flex-wrap gap-2">
+                      {activeWork.deliverables.map((d) => (
+                        <span
+                          key={d}
+                          className="rounded-full border border-stroke bg-bg px-3 py-1 text-xs text-muted"
+                        >
+                          {d}
+                        </span>
+                      ))}
+                    </div>
+
+                    {activeWork.liveUrl && (
+                      <a
+                        href={activeWork.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group relative inline-flex rounded-full transition-transform duration-200 hover:scale-105"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -inset-[2px] rounded-full accent-gradient-animated opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        />
+                        <span className="relative z-10 inline-flex items-center gap-1.5 rounded-full bg-text-primary px-5 py-2.5 text-xs font-medium text-bg transition-colors group-hover:bg-bg group-hover:text-text-primary">
+                          <span>{activeWork.liveLabel ?? "Ver projeto"}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}
