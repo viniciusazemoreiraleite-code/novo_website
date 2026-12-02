@@ -11,7 +11,7 @@ export function Journal() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
           viewport={{ once: true, margin: "-100px" }}
-          className="mb-10 flex items-end justify-between gap-6 md:mb-14"
+          className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6 md:mb-14"
         >
           <div>
             <div className="mb-4 flex items-center gap-3">
@@ -34,7 +34,7 @@ export function Journal() {
             href="https://www.behance.net/vinciuazeredo"
             target="_blank"
             rel="noreferrer"
-            className="group relative hidden md:inline-flex rounded-full transition-transform duration-300 hover:scale-105"
+            className="group relative inline-flex self-start sm:self-auto rounded-full transition-transform duration-300 hover:scale-105"
           >
             <span
               aria-hidden="true"

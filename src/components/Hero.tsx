@@ -71,7 +71,7 @@ export function Hero({ ready }: HeroProps) {
           PORTFÓLIO &apos;26
         </p>
 
-        <h1 className="name-reveal text-6xl md:text-8xl lg:text-9xl font-display italic leading-[0.9] tracking-tight text-text-primary mb-6">
+        <h1 className="name-reveal text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-display italic leading-[0.9] tracking-tight text-text-primary mb-6">
           Vinícius Azeredo
         </h1>
 

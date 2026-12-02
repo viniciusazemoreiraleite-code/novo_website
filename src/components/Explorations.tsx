@@ -120,8 +120,8 @@ export function Explorations() {
           </a>
         </div>
       </div>
-      <div className="pointer-events-none absolute inset-0 z-20 mx-auto max-w-[1400px] px-4 sm:px-8 md:px-12 py-32">
-        <div className="grid h-full grid-cols-2 gap-12 md:gap-40">
+      <div className="pointer-events-none absolute inset-0 z-20 mx-auto max-w-[1400px] overflow-x-clip px-4 sm:px-8 md:px-12 py-32">
+        <div className="grid h-full grid-cols-2 gap-4 sm:gap-10 md:gap-40">
           <div
             ref={leftColRef}
             className="flex flex-col justify-around items-start gap-24"

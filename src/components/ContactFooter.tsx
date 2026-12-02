@@ -84,7 +84,7 @@ export function ContactFooter() {
             aria-hidden="true"
             className="pointer-events-none absolute -inset-[2px] rounded-full accent-gradient-animated opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           />
-          <span className="relative z-10 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-surface/90 px-8 py-4 text-sm sm:text-base text-text-primary backdrop-blur-md transition-colors duration-300 group-hover:border-transparent">
+          <span className="relative z-10 inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-surface/90 px-5 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-base text-text-primary backdrop-blur-md transition-colors duration-300 group-hover:border-transparent break-all sm:break-normal">
             <span>viniciusazemoreiraleite@gmail.com</span>
             <span className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
               ↗

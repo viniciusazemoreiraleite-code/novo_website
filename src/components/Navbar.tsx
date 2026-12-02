@@ -43,10 +43,10 @@ export function Navbar() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 md:pt-6 px-4 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 md:pt-6 px-3 sm:px-4 pointer-events-none">
       <nav
         aria-label="Primary navigation"
-        className={`pointer-events-auto inline-flex items-center rounded-full backdrop-blur-md border border-white/10 bg-surface px-2 py-2 transition-shadow duration-300 ${
+        className={`pointer-events-auto inline-flex max-w-full items-center rounded-full backdrop-blur-md border border-white/10 bg-surface px-1.5 sm:px-2 py-1.5 sm:py-2 transition-shadow duration-300 ${
           scrolled ? "shadow-md shadow-black/10" : ""
         }`}
       >
@@ -74,7 +74,7 @@ export function Navbar() {
                 key={item.label}
                 type="button"
                 onClick={() => scrollTo(item.targetId, item.label)}
-                className={`text-xs sm:text-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 transition-colors duration-200 ${
+                className={`text-[11px] sm:text-sm rounded-full px-2.5 sm:px-4 py-1.5 sm:py-2 whitespace-nowrap transition-colors duration-200 ${
                   isActive
                     ? "text-text-primary bg-stroke/50"
                     : "text-muted hover:text-text-primary hover:bg-stroke/50"
@@ -98,7 +98,7 @@ export function Navbar() {
             aria-hidden="true"
             className="pointer-events-none absolute -inset-[2px] rounded-full accent-gradient-animated opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           />
-          <span className="relative z-10 inline-flex items-center gap-1 rounded-full bg-surface px-3 sm:px-4 py-1.5 sm:py-2 backdrop-blur-md">
+          <span className="relative z-10 inline-flex items-center gap-1 rounded-full bg-surface px-2.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-sm whitespace-nowrap backdrop-blur-md">
             <span>Contato</span>
             <span className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
               ↗

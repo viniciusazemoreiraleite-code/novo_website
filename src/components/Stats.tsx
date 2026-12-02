@@ -20,7 +20,7 @@ export function Stats() {
                 ease: [0.25, 0.1, 0.25, 1],
               }}
               viewport={{ once: true, margin: "-80px" }}
-              className="flex flex-col items-start md:items-center md:text-center border-l md:border-l-0 md:border-r last:md:border-r-0 border-stroke pl-6 md:pl-0 md:pr-8 last:md:pr-0"
+              className="flex flex-col items-center text-center border-b md:border-b-0 md:border-r last:border-b-0 last:md:border-r-0 border-stroke pb-8 last:pb-0 md:pb-0 md:pr-8 last:md:pr-0"
             >
               <span className="font-display italic text-6xl md:text-7xl lg:text-8xl tracking-tight text-text-primary leading-none">
                 {stat.value}
