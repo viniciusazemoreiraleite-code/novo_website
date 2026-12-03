@@ -87,7 +87,7 @@ export function Hero({ ready }: HeroProps) {
         </p>
 
         <p className="blur-in text-sm md:text-base text-muted max-w-md mb-12 leading-relaxed">
-          UX/UI & Web Designer com mais de 5 anos de experiência em projetos reais
+          UX/UI, Product & Web Designer com mais de 5 anos de experiência em projetos reais
           escaláveis e de alta conversão.
         </p>
         <div className="blur-in inline-flex flex-wrap items-center justify-center gap-4">

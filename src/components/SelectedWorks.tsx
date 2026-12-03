@@ -86,7 +86,7 @@ export function SelectedWorks() {
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/90 via-bg/20 to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/95 via-bg/60 to-transparent"
               />
               <div
                 aria-hidden="true"
