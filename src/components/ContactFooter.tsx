@@ -49,7 +49,7 @@ export function ContactFooter() {
             {MARQUEE_REPEATS.map((idx) => (
               <span
                 key={`a-${idx}`}
-                className="font-display italic text-4xl sm:text-5xl md:text-6xl tracking-tight text-text-primary/85 pr-6"
+                className="font-display text-4xl sm:text-5xl md:text-6xl tracking-tight text-text-primary/85 pr-6"
               >
                 {MARQUEE_PHRASE}
               </span>
@@ -59,7 +59,7 @@ export function ContactFooter() {
             {MARQUEE_REPEATS.map((idx) => (
               <span
                 key={`b-${idx}`}
-                className="font-display italic text-4xl sm:text-5xl md:text-6xl tracking-tight text-text-primary/85 pr-6"
+                className="font-display text-4xl sm:text-5xl md:text-6xl tracking-tight text-text-primary/85 pr-6"
               >
                 {MARQUEE_PHRASE}
               </span>
@@ -71,9 +71,8 @@ export function ContactFooter() {
         <span className="text-xs uppercase tracking-[0.3em] text-muted">
           Vamos Conversar
         </span>
-        <h2 className="mt-4 max-w-xl text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-text-primary">
-          Tem um projeto em{" "}
-          <span className="font-display italic font-normal">mente?</span>
+        <h2 className="mt-4 max-w-xl font-display text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-text-primary">
+          Tem um projeto em mente?
         </h2>
 
         <a

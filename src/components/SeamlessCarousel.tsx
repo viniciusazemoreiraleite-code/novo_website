@@ -72,7 +72,7 @@ export function SeamlessCarousel({ carousel }: SeamlessCarouselProps) {
     <div className="rounded-2xl border border-stroke bg-bg/70 p-4 sm:p-5">
       <div className="mb-3.5 flex items-center justify-between gap-3">
         <div>
-          <h5 className="font-display italic text-xl sm:text-2xl text-text-primary">
+          <h5 className="font-display text-xl sm:text-2xl text-text-primary">
             {carousel.title}
           </h5>
           <p className="text-xs text-muted">{carousel.subtitle}</p>

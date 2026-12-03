@@ -20,9 +20,8 @@ export function Journal() {
                 Behance
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-text-primary">
-              Mais{" "}
-              <span className="font-display italic font-normal">projetos</span>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-text-primary">
+              Mais projetos
             </h2>
             <p className="mt-3 max-w-md text-sm md:text-base text-muted">
               Landing pages e projetos publicados no Behance (Metropet, Planos
@@ -72,7 +71,7 @@ export function Journal() {
               </div>
 
               <div className="min-w-0 flex-1">
-                <h3 className="text-base md:text-lg font-normal text-text-primary transition-colors group-hover:text-white">
+                <h3 className="font-display text-base md:text-lg font-normal text-text-primary transition-colors group-hover:text-white">
                   {entry.title}
                 </h3>
                 <p className="mt-1 line-clamp-1 text-xs md:text-sm text-muted">

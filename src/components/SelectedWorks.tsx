@@ -39,9 +39,8 @@ export function SelectedWorks() {
                 Trabalho Selecionado
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-text-primary">
-              Projetos com{" "}
-              <span className="font-display italic font-normal">propósito</span>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-text-primary">
+              Projetos com propósito
             </h2>
             <p className="mt-3 max-w-md text-sm md:text-base text-muted">
               Estudos de caso reais — Hipromed, Henrietta&apos;s Cafe, SevenX
@@ -96,7 +95,7 @@ export function SelectedWorks() {
                 <span className="relative inline-flex rounded-full p-[2px] accent-gradient-animated shadow-lg">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-bg">
                     <span>Ver case —</span>
-                    <span className="font-display italic text-base">
+                    <span className="font-display text-base">
                       {project.title}
                     </span>
                   </span>
@@ -110,7 +109,7 @@ export function SelectedWorks() {
                   <span>{project.category}</span>
                   <span className="text-text-primary/70">{project.period}</span>
                 </div>
-                <span className="font-display italic text-2xl sm:text-3xl text-text-primary drop-shadow">
+                <span className="font-display text-2xl sm:text-3xl text-text-primary drop-shadow">
                   {project.title}
                 </span>
                 <span className="line-clamp-1 text-xs sm:text-sm text-text-primary/75">
@@ -170,7 +169,7 @@ export function SelectedWorks() {
 
                 <div className="space-y-6 p-6 md:p-8">
                   <div>
-                    <h3 className="font-display italic text-3xl sm:text-4xl md:text-5xl text-text-primary">
+                    <h3 className="font-display text-3xl sm:text-4xl md:text-5xl text-text-primary">
                       {activeWork.title}
                     </h3>
                     <p className="mt-1.5 text-xs uppercase tracking-[0.2em] text-muted">
@@ -192,7 +191,7 @@ export function SelectedWorks() {
                         key={m.label}
                         className="rounded-2xl border border-stroke bg-bg/80 p-4"
                       >
-                        <div className="font-display italic text-2xl sm:text-3xl text-[#89AACC]">
+                        <div className="font-display text-2xl sm:text-3xl text-[#89AACC]">
                           {m.value}
                         </div>
                         <div className="mt-1 text-xs text-muted leading-snug">
@@ -219,7 +218,7 @@ export function SelectedWorks() {
                           key={i}
                           className="flex items-start gap-3 text-sm text-text-primary/85 leading-relaxed"
                         >
-                          <span className="mt-0.5 font-display italic text-base text-[#89AACC]">
+                          <span className="mt-0.5 font-display text-base text-[#89AACC]">
                             0{i + 1}
                           </span>
                           <span>{step}</span>

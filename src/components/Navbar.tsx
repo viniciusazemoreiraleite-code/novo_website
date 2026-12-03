@@ -58,7 +58,7 @@ export function Navbar() {
         >
           <span className="absolute inset-0 rounded-full accent-gradient transition-opacity duration-300 group-hover:opacity-0" />
           <span className="absolute inset-0 rounded-full accent-gradient-reverse opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-          <span className="relative z-10 flex h-full w-full items-center justify-center rounded-full bg-bg font-display italic text-[13px] text-text-primary">
+          <span className="relative z-10 flex h-full w-full items-center justify-center rounded-full bg-bg font-display text-[13px] text-text-primary">
             VA
           </span>
         </button>

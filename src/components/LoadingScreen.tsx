@@ -69,7 +69,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -20, opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
-            className="text-4xl md:text-6xl lg:text-7xl font-display italic text-text-primary/80"
+            className="text-4xl md:text-6xl lg:text-7xl font-display text-text-primary/80"
           >
             {ROTATING_WORDS[wordIndex]}
           </motion.span>

@@ -22,7 +22,7 @@ export function Stats() {
               viewport={{ once: true, margin: "-80px" }}
               className="flex flex-col items-center text-center border-b md:border-b-0 md:border-r last:border-b-0 last:md:border-r-0 border-stroke pb-8 last:pb-0 md:pb-0 md:pr-8 last:md:pr-0"
             >
-              <span className="font-display italic text-6xl md:text-7xl lg:text-8xl tracking-tight text-text-primary leading-none">
+              <span className="font-display text-6xl md:text-7xl lg:text-8xl tracking-tight text-text-primary leading-none">
                 {stat.value}
               </span>
               <span className="mt-3 text-xs uppercase tracking-[0.25em] text-muted">

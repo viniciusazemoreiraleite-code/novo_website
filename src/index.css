@@ -4,7 +4,7 @@
 
 :root {
   --font-body: 'Inter', sans-serif;
-  --font-display: 'Instrument Serif', serif;
+  --font-display: 'Limelight', serif;
   --bg: 0 0% 4%;
   --surface: 0 0% 8%;
   --text: 0 0% 96%;
@@ -124,3 +124,5 @@ body {
   background-image: radial-gradient(circle, #000 1px, transparent 1px);
   background-size: 4px 4px;
 }
+
+

@@ -39,6 +39,10 @@ export function Index() {
       <ContactFooter />
     </motion.div>
   );
+  
 }
 
+
 export default Index;
+
+
