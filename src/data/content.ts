@@ -363,6 +363,7 @@ export const COURSES = [
 
 export const PRACTICE_AREAS = [
   "UI/UX Design",
+  "Product Design",
   "Design Gráfico",
   "Web Design",
   "Front-End",
