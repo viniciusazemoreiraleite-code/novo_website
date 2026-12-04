@@ -151,14 +151,14 @@ export function SevenXShowcase() {
         <div
           role="tablist"
           aria-label="Selecionar marca SevenX Gaming"
-          className="inline-flex rounded-full border border-stroke bg-surface p-1"
+          className="flex w-full sm:w-auto sm:inline-flex rounded-full border border-stroke bg-surface p-1"
         >
           <button
             type="button"
             role="tab"
             aria-selected={brand === "bullsbet"}
             onClick={() => setBrand("bullsbet")}
-            className={`rounded-full px-5 py-2 text-xs sm:text-sm font-medium transition ${
+            className={`flex-1 sm:flex-none text-center rounded-full px-4 sm:px-5 py-2 text-xs sm:text-sm font-medium transition ${
               brand === "bullsbet"
                 ? "accent-gradient text-bg shadow"
                 : "text-muted hover:text-text-primary"
@@ -171,13 +171,13 @@ export function SevenXShowcase() {
             role="tab"
             aria-selected={brand === "jogao"}
             onClick={() => setBrand("jogao")}
-            className={`rounded-full px-5 py-2 text-xs sm:text-sm font-medium transition ${
+            className={`flex-1 sm:flex-none text-center rounded-full px-4 sm:px-5 py-2 text-xs sm:text-sm font-medium transition ${
               brand === "jogao"
                 ? "accent-gradient text-bg shadow"
                 : "text-muted hover:text-text-primary"
             }`}
           >
-            Jogão (+68%)
+            Jogão (+59%)
           </button>
         </div>
       </div>

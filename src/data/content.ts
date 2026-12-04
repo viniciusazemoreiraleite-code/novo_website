@@ -59,7 +59,7 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/viniazere/",
   behance: "https://www.behance.net/vinciuazeredo",
   instagram: "https://www.instagram.com/viniciusmlft/",
-  resumePdf: "/images/Vinicius_Azeredo_Designer.pdf",
+  resumePdf: "/assets/Vinicius_Azeredo_Product.pdf",
 };
 
 export const SELECTED_WORKS: WorkItem[] = [
@@ -156,7 +156,7 @@ export const SELECTED_WORKS: WorkItem[] = [
     period: "Abr 2026 — Nov 2026",
     role: "Designer Gráfico",
     client: "SevenX Gaming (Bullsbet & Jogão)",
-    highlightBadge: "+36% Bullsbet · +68% Jogão",
+    highlightBadge: "+36% Bullsbet · +59% Jogão",
     image: "/images/sevenxthumb.webp",
     gallery: [],
     colSpan: "md:col-span-5",
@@ -173,7 +173,11 @@ export const SELECTED_WORKS: WorkItem[] = [
     ],
     metrics: [
       { value: "+36%", label: "Instagram Bullsbet (154k → 210k+ de seguidores)" },
-      { value: "+68%", label: "Instagram Jogão (50k → 84k de seguidores)" },
+      { value: "+59%", label: "Instagram Jogão (54k → 84k de seguidores)" },
+      {
+        value: "~60%",
+        label: "Aumento de engajamento em peças estáticas, animadas e reels",
+      },
     ],
     deliverables: [
       "Direção de Arte",

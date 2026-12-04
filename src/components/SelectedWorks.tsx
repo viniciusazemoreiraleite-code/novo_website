@@ -184,10 +184,12 @@ export function SelectedWorks() {
                   </div>
                   {activeWork.metrics.length > 0 && (
                     <div
-                      className={`grid grid-cols-2 gap-3 ${
+                      className={`grid gap-3 ${
                         activeWork.metrics.length >= 4
-                          ? "sm:grid-cols-4"
-                          : "sm:grid-cols-2"
+                          ? "grid-cols-2 sm:grid-cols-4"
+                          : activeWork.metrics.length === 3
+                            ? "grid-cols-1 sm:grid-cols-3"
+                            : "grid-cols-2"
                       }`}
                     >
                       {activeWork.metrics.map((m) => (
