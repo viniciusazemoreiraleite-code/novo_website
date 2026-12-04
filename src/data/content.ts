@@ -20,6 +20,7 @@ export interface WorkItem {
   challenge: string;
   process: string[];
   metrics: WorkMetric[];
+  deliveryFocus?: string[];
   deliverables: string[];
   liveUrl?: string;
   liveLabel?: string;
@@ -54,7 +55,7 @@ export const PROFILE = {
   city: "Belo Horizonte",
   email: "viniciusazeredomleite@hotmail.com",
   whatsapp:
-    "https://wa.me/5531982142508?text=Ol%C3%A1%2C%20vim%20pelo%20do%20seu%20site%2C%20podemos%20conversar%3F",
+    "https://wa.me/5531982142508?text=Ol%C3%A1%2C%20vim%20pelo%20seu%20site%2C%20podemos%20conversar%3F",
   linkedin: "https://www.linkedin.com/in/viniazere/",
   behance: "https://www.behance.net/vinciuazeredo",
   instagram: "https://www.instagram.com/viniciusmlft/",
@@ -131,11 +132,12 @@ export const SELECTED_WORKS: WorkItem[] = [
       "UI Design focado em clareza, equilíbrio, contraste e acesso rápido ao cardápio, pré-pedidos e horários.",
       "Implementação front-end responsiva em HTML e SCSS com apoio de ferramentas de IA (Vibe Coding).",
     ],
-    metrics: [
-      { value: "01", label: "Presença digital dedicada" },
-      { value: "02", label: "Identidade refinada para web" },
-      { value: "03", label: "Cardápio & horários integrados" },
-      { value: "04", label: "CTAs diretos para pedidos online" },
+    metrics: [],
+    deliveryFocus: [
+      "Presença digital dedicada",
+      "Identidade refinada para web",
+      "Cardápio & horários integrados",
+      "CTAs diretos para pedidos online",
     ],
     deliverables: [
       "UX/UI Design",
@@ -209,11 +211,12 @@ export const SELECTED_WORKS: WorkItem[] = [
       "Design System com paleta de outono/colheita (#E9B304, #24C450, #EA580C, #000000) e tipografia Albert Sans, Roboto e Montserrat Alternates.",
       "Interface final em alta fidelidade com seção de planejamento sazonal (Autumn clarity), depoimentos e formulário de teste gratuito.",
     ],
-    metrics: [
-      { value: "01", label: "Proposta de valor mais clara" },
-      { value: "02", label: "Identidade visual consistente" },
-      { value: "03", label: "Estrutura orientada à conversão" },
-      { value: "04", label: "Experiência visual do produto" },
+    metrics: [],
+    deliveryFocus: [
+      "Proposta de valor mais clara",
+      "Identidade visual consistente",
+      "Estrutura orientada à conversão",
+      "Experiência visual do produto",
     ],
     deliverables: [
       "Benchmark & Wireframe",
@@ -263,7 +266,7 @@ export const EXPLORATIONS: ExplorationItem[] = [
   },
   {
     id: "exp-2",
-    title: "Metropax · Wallaper",
+    title: "Metropax · Wallpaper",
     subtitle: "Wallpaper - Dia das mães 2024",
     image: "/images/ba2ee6165414039.64d642d8e2907.webp",
     rotation: 3,
@@ -381,5 +384,5 @@ export const TOOLS = [
   "Canva",
   "Affinity",
   "Vibe Coding",
-  "Inteligência artificial",
+  "Inteligência Artificial",
 ];

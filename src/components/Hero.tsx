@@ -71,19 +71,19 @@ export function Hero({ ready }: HeroProps) {
           PORTFÓLIO &apos;26
         </p>
 
-        <h1 className="name-reveal text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-display leading-[0.9] tracking-tight text-text-primary mb-6">
+        <h1 className="name-reveal text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-display font-bold leading-[0.95] tracking-tight text-text-primary mb-6">
           Vinícius Azeredo
         </h1>
 
         <p className="blur-in text-base md:text-xl text-muted mb-5">
-          Experiência em{" "}
+          Trabalho como{" "}
           <span
             key={roleIndex}
-            className="font-display text-text-primary animate-role-fade-in inline-block min-w-[4ch] text-xl md:text-2xl"
+            className="font-display font-semibold text-text-primary animate-role-fade-in inline-block text-xl md:text-2xl mx-1"
           >
             {ROLES[roleIndex]}
           </span>{" "}
-          focado em produtos reais.
+          em produtos digitais reais.
         </p>
 
         <p className="blur-in text-sm md:text-base text-muted max-w-md mb-12 leading-relaxed">

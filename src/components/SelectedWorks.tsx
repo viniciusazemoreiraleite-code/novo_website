@@ -39,7 +39,7 @@ export function SelectedWorks() {
                 Trabalho Selecionado
               </span>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-text-primary">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-text-primary">
               Projetos com propósito
             </h2>
             <p className="mt-3 max-w-md text-sm md:text-base text-muted">
@@ -91,16 +91,19 @@ export function SelectedWorks() {
                 aria-hidden="true"
                 className="halftone-overlay pointer-events-none absolute inset-0 opacity-20 mix-blend-multiply"
               />
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-bg/75 p-6 opacity-0 backdrop-blur-lg transition-opacity duration-300 group-hover:opacity-100">
-                <span className="relative inline-flex rounded-full p-[2px] accent-gradient-animated shadow-lg">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-bg">
-                    <span>Ver case —</span>
-                    <span className="font-display text-base">
+              <div className="pointer-events-none absolute top-4 right-4 z-10 inline-flex items-center rounded-full border border-white/15 bg-bg/75 px-3 py-1.5 text-[11px] font-medium text-text-primary backdrop-blur-md md:hidden">
+                <span>Ver case</span>
+              </div>
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-bg/75 p-4 lg:p-6 text-center opacity-0 backdrop-blur-lg transition-opacity duration-300 group-hover:opacity-100">
+                <span className="relative inline-flex max-w-full rounded-full p-[2px] accent-gradient-animated shadow-lg">
+                  <span className="inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 rounded-full bg-white px-4 lg:px-5 py-2.5 text-xs lg:text-sm font-medium text-bg text-center">
+                    <span className="whitespace-nowrap shrink-0">Ver case —</span>
+                    <span className="font-body font-semibold text-sm lg:text-base leading-tight">
                       {project.title}
                     </span>
                   </span>
                 </span>
-                <span className="text-xs uppercase tracking-[0.2em] text-text-primary/80">
+                <span className="text-xs uppercase tracking-[0.2em] text-text-primary/80 text-center">
                   {project.highlightBadge}
                 </span>
               </div>
@@ -109,7 +112,7 @@ export function SelectedWorks() {
                   <span>{project.category}</span>
                   <span className="text-text-primary/70">{project.period}</span>
                 </div>
-                <span className="font-display text-2xl sm:text-3xl text-text-primary drop-shadow">
+                <span className="font-body font-semibold text-2xl sm:text-3xl text-text-primary drop-shadow">
                   {project.title}
                 </span>
                 <span className="line-clamp-1 text-xs sm:text-sm text-text-primary/75">
@@ -169,7 +172,7 @@ export function SelectedWorks() {
 
                 <div className="space-y-6 p-6 md:p-8">
                   <div>
-                    <h3 className="font-display text-3xl sm:text-4xl md:text-5xl text-text-primary">
+                    <h3 className="font-body font-semibold text-3xl sm:text-4xl md:text-5xl text-text-primary">
                       {activeWork.title}
                     </h3>
                     <p className="mt-1.5 text-xs uppercase tracking-[0.2em] text-muted">
@@ -179,27 +182,50 @@ export function SelectedWorks() {
                       {activeWork.summary}
                     </p>
                   </div>
-                  <div
-                    className={`grid grid-cols-2 gap-3 ${
-                      activeWork.metrics.length >= 4
-                        ? "sm:grid-cols-4"
-                        : "sm:grid-cols-2"
-                    }`}
-                  >
-                    {activeWork.metrics.map((m) => (
-                      <div
-                        key={m.label}
-                        className="rounded-2xl border border-stroke bg-bg/80 p-4"
-                      >
-                        <div className="font-display text-2xl sm:text-3xl text-[#89AACC]">
-                          {m.value}
+                  {activeWork.metrics.length > 0 && (
+                    <div
+                      className={`grid grid-cols-2 gap-3 ${
+                        activeWork.metrics.length >= 4
+                          ? "sm:grid-cols-4"
+                          : "sm:grid-cols-2"
+                      }`}
+                    >
+                      {activeWork.metrics.map((m) => (
+                        <div
+                          key={m.label}
+                          className="rounded-2xl border border-stroke bg-bg/80 p-4"
+                        >
+                          <div className="font-display text-2xl sm:text-3xl text-[#89AACC]">
+                            {m.value}
+                          </div>
+                          <div className="mt-1 text-xs text-muted leading-snug">
+                            {m.label}
+                          </div>
                         </div>
-                        <div className="mt-1 text-xs text-muted leading-snug">
-                          {m.label}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  )}
+                  {activeWork.deliveryFocus && activeWork.deliveryFocus.length > 0 && (
+                    <div className="rounded-2xl border border-stroke bg-bg/60 p-5">
+                      <span className="text-[11px] uppercase tracking-[0.25em] text-[#89AACC]">
+                        Foco da entrega
+                      </span>
+                      <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                        {activeWork.deliveryFocus.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-center gap-2.5 rounded-xl border border-stroke/80 bg-surface/50 px-3.5 py-2.5 text-sm text-text-primary/90"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#89AACC]"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                   <div className="rounded-2xl border border-stroke bg-bg/60 p-5">
                     <span className="text-[11px] uppercase tracking-[0.25em] text-[#89AACC]">
                       Contexto &amp; Desafio

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { HLS_VIDEO_URL } from "@/data/content";
+import { HLS_VIDEO_URL, PROFILE } from "@/data/content";
 import { HlsBackgroundVideo } from "./HlsBackgroundVideo";
 
 const MARQUEE_PHRASE = "DESIGN QUE ESCALA E CONVERTE • ";
@@ -71,12 +71,12 @@ export function ContactFooter() {
         <span className="text-xs uppercase tracking-[0.3em] text-muted">
           Vamos Conversar
         </span>
-        <h2 className="mt-4 max-w-xl font-display text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-text-primary">
+        <h2 className="mt-4 max-w-xl font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-text-primary">
           Tem um projeto em mente?
         </h2>
 
         <a
-          href="mailto:viniciusazemoreiraleite@gmail.com"
+          href={`mailto:${PROFILE.email}`}
           className="group relative mt-8 inline-flex rounded-full transition-transform duration-300 hover:scale-105"
         >
           <span
@@ -84,7 +84,7 @@ export function ContactFooter() {
             className="pointer-events-none absolute -inset-[2px] rounded-full accent-gradient-animated opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           />
           <span className="relative z-10 inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-surface/90 px-5 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-base text-text-primary backdrop-blur-md transition-colors duration-300 group-hover:border-transparent break-all sm:break-normal">
-            <span>viniciusazemoreiraleite@gmail.com</span>
+            <span>{PROFILE.email}</span>
             <span className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
               ↗
             </span>

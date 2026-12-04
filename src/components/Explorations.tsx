@@ -93,7 +93,7 @@ export function Explorations() {
             <span className="h-px w-8 bg-stroke" />
           </div>
 
-          <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-text-primary">
+          <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-text-primary">
             Laboratório visual
           </h2>
 
@@ -138,8 +138,8 @@ export function Explorations() {
                   alt={item.title}
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex flex-col justify-end p-4 text-left">
-                  <span className="font-display text-lg text-text-primary">
+                <div className="absolute inset-0 bg-gradient-to-t from-bg/85 via-transparent to-transparent opacity-100 md:opacity-0 transition-opacity duration-300 md:group-hover:opacity-100 flex flex-col justify-end p-4 text-left">
+                  <span className="font-body font-semibold text-lg text-text-primary">
                     {item.title}
                   </span>
                   <span className="text-[11px] uppercase tracking-[0.2em] text-muted">
@@ -166,8 +166,8 @@ export function Explorations() {
                   alt={item.title}
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex flex-col justify-end p-4 text-left">
-                  <span className="font-display text-lg text-text-primary">
+                <div className="absolute inset-0 bg-gradient-to-t from-bg/85 via-transparent to-transparent opacity-100 md:opacity-0 transition-opacity duration-300 md:group-hover:opacity-100 flex flex-col justify-end p-4 text-left">
+                  <span className="font-body font-semibold text-lg text-text-primary">
                     {item.title}
                   </span>
                   <span className="text-[11px] uppercase tracking-[0.2em] text-muted">
@@ -216,7 +216,7 @@ export function Explorations() {
                 />
               </div>
               <div className="flex items-center justify-between gap-6 border-t border-stroke px-6 py-4">
-                <span className="font-display text-2xl text-text-primary">
+                <span className="font-body font-semibold text-2xl text-text-primary">
                   {lightboxItem.title}
                 </span>
                 <span className="text-xs uppercase tracking-[0.2em] text-muted">

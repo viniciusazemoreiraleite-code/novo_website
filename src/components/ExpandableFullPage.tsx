@@ -22,7 +22,7 @@ export function ExpandableFullPage({
           <span className="text-[11px] uppercase tracking-[0.22em] text-[#89AACC]">
             Visão completa da interface
           </span>
-          <h4 className="mt-0.5 font-display text-xl sm:text-2xl text-text-primary">
+          <h4 className="mt-0.5 font-body font-semibold text-xl sm:text-2xl text-text-primary">
             {label}
           </h4>
         </div>

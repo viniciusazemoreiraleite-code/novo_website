@@ -30,7 +30,7 @@ export function ExperienceAndTools() {
                 Trajetória &amp; Stack
               </span>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-text-primary">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-text-primary">
               Experiências &amp; ferramentas
             </h2>
             <p className="mt-3 max-w-lg text-sm md:text-base text-muted">
@@ -85,7 +85,7 @@ export function ExperienceAndTools() {
                     </span>
                   </div>
 
-                  <h3 className="mt-3 font-display text-2xl sm:text-3xl text-text-primary">
+                  <h3 className="mt-3 font-body font-semibold text-2xl sm:text-3xl text-text-primary">
                     {exp.role}
                   </h3>
 
@@ -116,7 +116,7 @@ export function ExperienceAndTools() {
                 </span>
                 <span className="text-xs text-[#89AACC]">{EDUCATION.year}</span>
               </div>
-              <h4 className="mt-1.5 font-display text-2xl text-text-primary">
+              <h4 className="mt-1.5 font-body font-semibold text-2xl text-text-primary">
                 {EDUCATION.degree}
               </h4>
               <p className="mt-0.5 text-xs sm:text-sm text-muted">
