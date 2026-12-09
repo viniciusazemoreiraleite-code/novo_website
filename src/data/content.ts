@@ -1,3 +1,5 @@
+export type WorkArea = "product-design" | "design-grafico";
+
 export interface WorkMetric {
   value: string;
   label: string;
@@ -5,6 +7,7 @@ export interface WorkMetric {
 
 export interface WorkItem {
   id: string;
+  area: WorkArea;
   title: string;
   category: string;
   period: string;
@@ -12,7 +15,14 @@ export interface WorkItem {
   client: string;
   highlightBadge: string;
   image: string;
+  imagePosition?: string;
+  modalImage?: string;
   fullHomeImage?: string;
+  fullPageLabel?: string;
+  fullPageExpandLabel?: string;
+  fullPageCollapseLabel?: string;
+  fullPageOverlayLabel?: string;
+  fullPageFooterCollapseLabel?: string;
   gallery: string[];
   colSpan: string;
   shortSummary: string;
@@ -54,17 +64,15 @@ export const PROFILE = {
   initials: "VA",
   city: "Belo Horizonte",
   email: "viniciusazeredomleite@hotmail.com",
-  whatsapp:
-    "https://wa.me/5531982142508?text=Ol%C3%A1%2C%20vim%20pelo%20seu%20site%2C%20podemos%20conversar%3F",
   linkedin: "https://www.linkedin.com/in/viniazere/",
   behance: "https://www.behance.net/vinciuazeredo",
-  instagram: "https://www.instagram.com/viniciusmlft/",
-  resumePdf: "/assets/Vinicius_Azeredo_Product.pdf",
+  resumePdf: "/images/Curriculo_Vinicius_Azeredo_Product.pdf",
 };
 
 export const SELECTED_WORKS: WorkItem[] = [
   {
     id: "hipromed",
+    area: "product-design",
     title: "Hipromed Produtos Médicos",
     category: "E-Commerce · Saúde · UX/UI",
     period: "Fev 2025 — Nov 2025",
@@ -109,6 +117,7 @@ export const SELECTED_WORKS: WorkItem[] = [
   },
   {
     id: "henriettas",
+    area: "product-design",
     title: "Henrietta's Cafe",
     category: "Web Design · UX/UI",
     period: "Projeto Web",
@@ -150,48 +159,8 @@ export const SELECTED_WORKS: WorkItem[] = [
     liveLabel: "Ver projeto",
   },
   {
-    id: "sevenx",
-    title: "SevenX Gaming",
-    category: "Redes Sociais · Direção de Arte · iGaming",
-    period: "Abr 2026 — Nov 2026",
-    role: "Designer Gráfico",
-    client: "SevenX Gaming (Bullsbet & Jogão)",
-    highlightBadge: "+36% Bullsbet · +59% Jogão",
-    image: "/images/sevenxthumb.webp",
-    gallery: [],
-    colSpan: "md:col-span-5",
-    shortSummary: "Comunicação digital para Bullsbet e Jogão.",
-    summary:
-      "Comunicação visual para duas marcas de entretenimento — Bullsbet e Jogão — em redes sociais (Instagram e Telegram) e nos canais digitais dentro das plataformas.",
-    challenge:
-      "Atuar simultaneamente na consistência visual de duas marcas distintas da holding (Bullsbet e Jogão), adaptando campanhas promocionais, mecânicas de jogo, jogo responsável e avisos institucionais para Instagram, Telegram e interfaces web.",
-    process: [
-      "Social diário (Instagram e Telegram) equilibrando campanhas, segurança, jogo responsável e relacionamento com a comunidade.",
-      "Conceito e desdobramento de carrosséis de 6 a 8 telas (Bullspot, Nova loja, Uma ficha por dia) e peças de alto impacto.",
-      "Presença dentro das plataformas com banners promocionais (Prêmio RA 2026, Estamos de volta) e pop-ups (JetX, Mines, Macaco Sortudo).",
-      "Acompanhamento de métricas e proposição contínua de melhorias visuais com o time.",
-    ],
-    metrics: [
-      { value: "+36%", label: "Instagram Bullsbet (154k → 210k+ de seguidores)" },
-      { value: "+59%", label: "Instagram Jogão (54k → 84k de seguidores)" },
-      {
-        value: "~60%",
-        label: "Aumento de engajamento em peças estáticas, animadas e reels",
-      },
-    ],
-    deliverables: [
-      "Direção de Arte",
-      "Instagram & Telegram",
-      "Carrosséis (6–8 telas)",
-      "Banners Web",
-      "Pop-ups Promocionais",
-      "Adobe Photoshop & Illustrator",
-      "Inteligência Artificial (IA) para criação de artes",
-      
-    ],
-  },
-  {
     id: "zestly",
+    area: "product-design",
     title: "Zestly",
     category: "Landing Page · UX/UI · Varejo B2B",
     period: "Projeto Web",
@@ -203,7 +172,7 @@ export const SELECTED_WORKS: WorkItem[] = [
       "/images/capa-zestly.webp",
       "/images/Autumn peak.webp",
     ],
-    colSpan: "md:col-span-7",
+    colSpan: "md:col-span-5",
     shortSummary: "Página de apresentação dos serviços da Zestly.",
     summary:
       "Transformando dados do varejo em decisões inteligentes — uma landing page B2B para apresentar uma solução de inteligência de dados e gerar oportunidades comerciais.",
@@ -232,6 +201,176 @@ export const SELECTED_WORKS: WorkItem[] = [
     liveUrl: "https://zestlylp.framer.website/",
     liveLabel: "Ver projeto",
   },
+  {
+    id: "metropax",
+    area: "product-design",
+    title: "LP Planos Metropax",
+    category: "Landing Page · UX/UI · Conversão",
+    period: "2024",
+    role: "UX/UI Designer",
+    client: "Metropax",
+    highlightBadge: "+45% geração de leads · +70% pico diário",
+    image: "/images/Metropax-100.jpg.webp",
+    fullHomeImage: "/images/metropax-lp-completa.png",
+    fullPageLabel: "Landing Page completa — Planos Metropax",
+    fullPageExpandLabel: "Mostrar a landing page completa",
+    fullPageCollapseLabel: "Recolher landing page completa",
+    fullPageOverlayLabel: "Mostrar a landing page completa",
+    fullPageFooterCollapseLabel: "Recolher landing page",
+    gallery: [
+      "/images/metropax-prova-social.png",
+      "/images/metropax-escolha-seu-plano.png",
+    ],
+    colSpan: "md:col-span-7",
+    shortSummary:
+      "Landing page de conversão para captar leads quentes via tráfego pago.",
+    summary:
+      "Landing page criada para campanhas de tráfego pago (Google e Meta Ads) dos planos de assistência funerária da Metropax — combinando prova social, benefícios exclusivos, comparativo de planos e formulário simplificado integrado ao funil de vendas e inside sales.",
+    challenge:
+      "Os setores de vendas e inside sales precisavam aumentar o volume de oportunidades vindas de mídia paga e, principalmente, receber leads mais quentes. A captação anterior não supria a demanda e trazia muitos contatos frios, exigindo longo aquecimento e acompanhamento comercial antes de despertar interesse real pelos planos.",
+    process: [
+      "Arquitetura de conversão orientada à intenção para tráfego pago (Google e Meta Ads): primeira dobra com proposta de valor direta ('Evite imprevistos financeiros!') e formulário simples solicitando dados básicos e o plano de interesse.",
+      "Construção de confiança com prova social (depoimentos reais avaliados com 5 estrelas), apresentação institucional da Metropax e esclarecimento objetivo dos motivos para contratar um plano funerário.",
+      "Valorização da oferta com clube de benefícios exclusivos (Educação, Pet, Lazer e Saúde) seguida da seção 'Escolha o seu plano' com comparativo claro das opções (Valorize Light, Flex, Único, Premium, Maximus e MetroPet).",
+      "Integração direta ao funil comercial: ao enviar o formulário já indicando o plano desejado, o lead entrava qualificado para o time de vendas e inside sales — impulsionando a média diária de leads pagos em +27% logo na estreia (+45% vs. média histórica) e atingindo pico diário +70% acima do patamar anterior.",
+    ],
+    metrics: [
+      { value: "+45%", label: "Crescimento na geração de leads vs. média histórica" },
+      { value: "+27%", label: "Aumento imediato na média diária de leads pagos" },
+      { value: "+70%", label: "Pico diário de captação acima da média anterior" },
+    ],
+    deliverables: [
+      "Figma",
+      "UX/UI Design",
+      "Landing Page",
+      "Arquitetura de Conversão",
+      "Growth Marketing",
+      "Inside Sales & Funil",
+    ],
+    liveUrl:
+      "https://www.behance.net/gallery/206768361/Landing-Page-Planos-Metropax",
+    liveLabel: "Ver no Behance",
+  },
+  {
+    id: "sevenx",
+    area: "design-grafico",
+    title: "SevenX Gaming",
+    category: "Redes Sociais · Direção de Arte · iGaming",
+    period: "Abr 2026 — Nov 2026",
+    role: "Designer Gráfico",
+    client: "SevenX Gaming (Bullsbet & Jogão)",
+    highlightBadge: "+36% Bullsbet · +59% Jogão",
+    image: "/images/sevenxthumb.webp",
+    gallery: [],
+    colSpan: "md:col-span-7",
+    shortSummary: "Comunicação digital para Bullsbet e Jogão.",
+    summary:
+      "Comunicação visual para duas marcas de entretenimento — Bullsbet e Jogão — em redes sociais (Instagram e Telegram) e nos canais digitais dentro das plataformas.",
+    challenge:
+      "Atuar simultaneamente na consistência visual de duas marcas distintas da holding (Bullsbet e Jogão), adaptando campanhas promocionais, mecânicas de jogo, jogo responsável e avisos institucionais para Instagram, Telegram e interfaces web.",
+    process: [
+      "Social diário (Instagram e Telegram) equilibrando campanhas, segurança, jogo responsável e relacionamento com a comunidade.",
+      "Conceito e desdobramento de carrosséis de 6 a 8 telas (Bullspot, Nova loja, Uma ficha por dia) e peças de alto impacto.",
+      "Presença dentro das plataformas com banners promocionais (Prêmio RA 2026, Estamos de volta) e pop-ups (JetX, Mines, Macaco Sortudo).",
+      "Acompanhamento de métricas e proposição contínua de melhorias visuais com o time.",
+    ],
+    metrics: [
+      { value: "+36%", label: "Instagram Bullsbet (154k → 210k+ de seguidores)" },
+      { value: "+59%", label: "Instagram Jogão (54k → 84k de seguidores)" },
+      {
+        value: "~60%",
+        label: "Aumento de engajamento em peças estáticas, animadas e reels",
+      },
+    ],
+    deliverables: [
+      "Direção de Arte",
+      "Instagram & Telegram",
+      "Carrosséis (6–8 telas)",
+      "Banners Web",
+      "Pop-ups Promocionais",
+      "Adobe Photoshop & Illustrator",
+      "Inteligência Artificial (IA) para criação de artes",
+    ],
+  },
+  {
+    id: "metropax-wallpapers",
+    area: "design-grafico",
+    title: "Papéis de parede - Metropax",
+    category: "Design Gráfico · Endomarketing · Campanhas Internas",
+    period: "2023 — 2024",
+    role: "Designer Gráfico",
+    client: "Metropax (Grupo Cortel)",
+    highlightBadge: "9 papéis de parede · Ações & Campanhas Internas",
+    image: "/images/Thumb1-Metropax.webp",
+    modalImage: "/images/b4753a165414039.64072fcf1b336.webp",
+    gallery: [],
+    colSpan: "md:col-span-5",
+    shortSummary:
+      "Série de papéis de parede corporativos criados para ações e campanhas internas da Metropax.",
+    summary:
+      "Criação de papéis de parede (wallpapers) para os computadores dos colaboradores da Metropax, acompanhando o calendário de ações internas, campanhas de conscientização e datas comemorativas da empresa.",
+    challenge:
+      "Transformar a tela de trabalho dos colaboradores em um ponto de contato visual constante para ações de endomarketing e campanhas internas — mantendo clareza tipográfica, respiro para ícones da área de trabalho e consistência com a identidade da Metropax e do Grupo Cortel.",
+    process: [
+      "Planejamento visual alinhado ao calendário anual de ações internas: campanhas de saúde e conscientização (Janeiro Branco, Agosto Lilás, Setembro Amarelo, Outubro Rosa e Novembro Azul), datas comemorativas (Carnaval, Dia das Mães e Arraiá da Vida) e mote institucional ('A vida é seu presente').",
+      "Direção de arte dedicada ao formato widescreen (16:9) de desktop, priorizando leitura imediata, contraste equilibrado e áreas livres para não poluir os ícones do computador.",
+      "Adaptação cromática e simbólica de cada campanha (laços, ilustrações temáticas e tipografia expressiva) sem perder a assinatura visual da Metropax.",
+      "Entrega padronizada em alta resolução para distribuição nos computadores corporativos ao longo de cada ciclo de campanha interna.",
+    ],
+    metrics: [],
+    deliveryFocus: [
+      "Papéis de parede para ações internas",
+      "Campanhas de conscientização anual",
+      "Consistência visual Metropax | Cortel",
+      "Composição otimizada para telas 16:9",
+    ],
+    deliverables: [
+      "Papéis de Parede (Wallpapers)",
+      "Endomarketing",
+      "Campanhas Internas",
+      "Direção de Arte",
+      "Adobe Photoshop & Illustrator",
+    ],
+  },
+  {
+    id: "metropax-moleskine",
+    area: "design-grafico",
+    title: "Moleskine — Papelaria Metropax",
+    category: "Design Gráfico · Papelaria · Branding",
+    period: "2023 — 2024",
+    role: "Designer Gráfico",
+    client: "Metropax (Grupo Cortel)",
+    highlightBadge: "Papelaria institucional · Mídia Kit & Parceiros",
+    image: "/images/Moleskin-mockup-1.webp",
+    gallery: [],
+    colSpan: "md:col-span-12",
+    shortSummary:
+      "Moleskine institucional criado para elevar a percepção de valor da Metropax em mídia kits para parceiros e fornecedores.",
+    summary:
+      "Projeto de papelaria institucional da Metropax desenvolvido como peça estratégica de branding para compor mídia kits enviados a fornecedores, parceiros e contatos comerciais — reforçando sofisticação, acolhimento e presença de marca no dia a dia.",
+    challenge:
+      "Criar um brinde institucional que fugisse do promocional genérico e transmitisse o cuidado, a tradição desde 1975 e o posicionamento do Grupo Cortel. O caderno precisava equilibrar funcionalidade real para anotações com pontos estratégicos de narrativa da marca, manifesto e canais de contato.",
+    process: [
+      "Direção de arte da capa institucional no roxo assinatura da Metropax, combinando o logotipo 'Valorize a vida' com a estrela da marca em acabamento de verniz localizado.",
+      "Diagramação editorial interna com guarda roxa ('Acolher com amor e por amor') e página de abertura trazendo o manifesto institucional 'Valorize a vida'.",
+      "Desenvolvimento do miolo em papel creme com marcação minimalista da estrela nos cantos superiores, preservando leveza visual e amplo espaço útil para anotações.",
+      "Criação de infográfico institucional na contracapa interna destacando estrutura e números da Metropax (11 capelas, atendimento 24h, acolhimento PET e famílias atendidas) e fechamento na contracapa com assinatura Metropax | Grupo Cortel e QR Code direto para planos.",
+    ],
+    metrics: [],
+    deliveryFocus: [
+      "Percepção de valor para mídia kits",
+      "Papelaria institucional autoral",
+      "Narrativa de marca e manifesto",
+      "Acabamento gráfico e fechamento para impressão",
+    ],
+    deliverables: [
+      "Papelaria Institucional",
+      "Design Editorial & Diagramação",
+      "Mídia Kit & Brindes Corporativos",
+      "Direção de Arte",
+      "Fechamento para Impressão",
+    ],
+  },
 ];
 
 export const JOURNAL_ENTRIES: JournalEntry[] = [
@@ -244,17 +383,6 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
     excerpt:
       "Landing page para apresentação dos serviços da marca, publicada no Behance.",
     href: "https://www.behance.net/gallery/206770361/Landing-Page-Metropet",
-    external: true,
-  },
-  {
-    id: "metropax",
-    title: "Planos Metropax — Apresentação Digital de Planos",
-    image: "/images/Metropax-100.jpg.webp",
-    readTime: "Landing page · UX/UI",
-    date: "Behance",
-    excerpt:
-      "Apresentação digital dos planos e serviços da Metropax com foco em Growth Marketing e geração de leads.",
-    href: "https://www.behance.net/gallery/206768361/Landing-Page-Planos-Metropax",
     external: true,
   },
 ];
@@ -312,7 +440,7 @@ export const EXPLORATIONS: ExplorationItem[] = [
 
 export const STATS = [
   { value: "5+", label: "Anos em Design Digital" },
-  { value: "4", label: "Cases Publicados" },
+  { value: "7", label: "Cases Publicados" },
   { value: "10+", label: "Projetos executados" },
 ];
 

@@ -125,4 +125,18 @@ body {
   background-size: 4px 4px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .accent-gradient-animated,
+  .animate-scroll-down,
+  .animate-role-fade-in,
+  .animate-avatar-pulse-intro,
+  .animate-avatar-pulse {
+    animation: none !important;
+  }
+}
+
 

@@ -24,8 +24,8 @@ export function Journal() {
               Mais projetos
             </h2>
             <p className="mt-3 max-w-md text-sm md:text-base text-muted">
-              Landing pages e projetos publicados no Behance (Metropet, Planos
-              Metropax entre outros).
+              Landing pages e projetos publicados no Behance (Metropet, entre
+              outros).
             </p>
           </div>
 

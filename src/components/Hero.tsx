@@ -25,6 +25,7 @@ export function Hero({ ready }: HeroProps) {
   }, []);
   useEffect(() => {
     if (!ready || !containerRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });

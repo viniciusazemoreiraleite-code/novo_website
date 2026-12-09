@@ -7,8 +7,8 @@ const MARQUEE_PHRASE = "DESIGN QUE ESCALA E CONVERTE • ";
 const MARQUEE_REPEATS = Array.from({ length: 10 }, (_, i) => i);
 
 const SOCIAL_LINKS = [
-  { label: "Behance", href: "https://www.behance.net/vinciuazeredo" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/viniazere/" },
+  { label: "Behance", href: PROFILE.behance },
+  { label: "LinkedIn", href: PROFILE.linkedin },
 ];
 
 export function ContactFooter() {
@@ -17,6 +17,7 @@ export function ContactFooter() {
   useEffect(() => {
     const track = marqueeTrackRef.current;
     if (!track) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
       gsap.to(track, {
@@ -36,7 +37,7 @@ export function ContactFooter() {
       className="relative overflow-hidden border-t border-stroke bg-bg pt-16 md:pt-20 pb-8 md:pb-12"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <HlsBackgroundVideo src={HLS_VIDEO_URL} flipped />
+        <HlsBackgroundVideo src={HLS_VIDEO_URL} flipped lazy />
         <div className="absolute inset-0 bg-black/60" />
         <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-bg to-transparent" />
       </div>

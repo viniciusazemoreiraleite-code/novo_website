@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { SeamlessCarousel, type CarouselSpec } from "./SeamlessCarousel";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 
 type SevenXBrand = "bullsbet" | "jogao";
 
@@ -135,6 +136,21 @@ export function SevenXShowcase() {
   const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(
     null
   );
+  const lightboxRef = useRef<HTMLDivElement>(null);
+
+  useFocusTrap(lightboxRef, lightbox !== null);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopImmediatePropagation();
+        setLightbox(null);
+      }
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [lightbox]);
 
   return (
     <div className="space-y-6">
@@ -354,6 +370,8 @@ export function SevenXShowcase() {
       <AnimatePresence>
         {lightbox && (
           <motion.div
+            ref={lightboxRef}
+            tabIndex={-1}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

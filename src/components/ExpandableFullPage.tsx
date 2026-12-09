@@ -1,19 +1,43 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, ChevronUp, ZoomIn, X } from "lucide-react";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 
 interface ExpandableFullPageProps {
   src: string;
   alt: string;
   label?: string;
+  expandButtonLabel?: string;
+  collapseButtonLabel?: string;
+  overlayButtonLabel?: string;
+  footerCollapseLabel?: string;
 }
 export function ExpandableFullPage({
   src,
   alt,
   label = "Home completa — E-commerce Hipromed",
+  expandButtonLabel = "Expandir home completa",
+  collapseButtonLabel = "Recolher home completa",
+  overlayButtonLabel = "Clique para ver a home completa",
+  footerCollapseLabel = "Recolher home",
 }: ExpandableFullPageProps) {
   const [expanded, setExpanded] = useState(false);
   const [zoomed, setZoomed] = useState(false);
+  const zoomDialogRef = useRef<HTMLDivElement>(null);
+
+  useFocusTrap(zoomDialogRef, zoomed);
+
+  useEffect(() => {
+    if (!zoomed) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopImmediatePropagation();
+        setZoomed(false);
+      }
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [zoomed]);
 
   return (
     <div className="rounded-2xl border border-stroke bg-bg/70 p-4 sm:p-5">
@@ -33,7 +57,7 @@ export function ExpandableFullPage({
           aria-expanded={expanded}
           className="inline-flex items-center gap-2 rounded-full border border-stroke bg-surface px-4 py-2 text-xs font-medium text-text-primary transition hover:border-[#89AACC]"
         >
-          <span>{expanded ? "Recolher home completa" : "Expandir home completa"}</span>
+          <span>{expanded ? collapseButtonLabel : expandButtonLabel}</span>
           {expanded ? (
             <ChevronUp className="h-4 w-4 text-[#89AACC]" />
           ) : (
@@ -56,9 +80,7 @@ export function ExpandableFullPage({
             }}
             className="group relative block w-full text-left cursor-pointer"
             aria-label={
-              expanded
-                ? "Ampliar imagem da home completa da Hipromed"
-                : "Expandir imagem da home completa da Hipromed"
+              expanded ? `Ampliar imagem: ${alt}` : `Expandir imagem: ${alt}`
             }
           >
             <img
@@ -81,7 +103,7 @@ export function ExpandableFullPage({
             className="absolute inset-x-0 bottom-0 flex h-32 cursor-pointer items-end justify-center bg-gradient-to-t from-bg via-bg/85 to-transparent pb-4"
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-surface/90 px-4 py-2 text-xs font-medium text-text-primary backdrop-blur-md transition hover:border-[#89AACC]">
-              <span>Clique para ver a home completa</span>
+              <span>{overlayButtonLabel}</span>
               <ChevronDown className="h-3.5 w-3.5 text-[#89AACC]" />
             </span>
           </div>
@@ -103,7 +125,7 @@ export function ExpandableFullPage({
             onClick={() => setExpanded(false)}
             className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-text-primary"
           >
-            <span>Recolher home</span>
+            <span>{footerCollapseLabel}</span>
             <ChevronUp className="h-3.5 w-3.5" />
           </button>
         </div>
@@ -111,6 +133,8 @@ export function ExpandableFullPage({
       <AnimatePresence>
         {zoomed && (
           <motion.div
+            ref={zoomDialogRef}
+            tabIndex={-1}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
