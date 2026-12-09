@@ -92,7 +92,7 @@ export function SelectedWorks() {
                 </span>
               </div>
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-text-primary">
-                Projetos com propósito
+                Projetos autorais
               </h2>
               <p className="mt-3 max-w-md text-sm md:text-base text-muted">
                 {currentArea.description}

@@ -441,7 +441,7 @@ export const EXPLORATIONS: ExplorationItem[] = [
 export const STATS = [
   { value: "5+", label: "Anos em Design Digital" },
   { value: "7", label: "Cases Publicados" },
-  { value: "10+", label: "Projetos executados" },
+  { value: "20+", label: "Projetos executados" },
 ];
 
 export interface ExperienceItem {
