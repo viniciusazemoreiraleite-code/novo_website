@@ -1,56 +1,7 @@
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { HLS_VIDEO_URL } from "@/data/content";
-import { HlsBackgroundVideo } from "./HlsBackgroundVideo";
+import { ArrowDown } from "lucide-react";
+import { HERO_STATS, PROFILE } from "@/data/content";
 
-interface HeroProps {
-  ready: boolean;
-}
-
-const ROLES = [
-  "UX/UI Designer",
-  "Product Designer",
-  "Web Designer",
-  "Designer Gráfico",
-];
-
-export function Hero({ ready }: HeroProps) {
-  const containerRef = useRef<HTMLElement>(null);
-  const [roleIndex, setRoleIndex] = useState(0);
-  useEffect(() => {
-    const interval = window.setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % ROLES.length);
-    }, 2000);
-    return () => window.clearInterval(interval);
-  }, []);
-  useEffect(() => {
-    if (!ready || !containerRef.current) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-
-      tl.fromTo(
-        ".name-reveal",
-        { opacity: 0, y: 50 },
-        { opacity: 1, y: 0, duration: 1.2, delay: 0.1 }
-      ).fromTo(
-        ".blur-in",
-        { opacity: 0, filter: "blur(10px)", y: 20 },
-        {
-          opacity: 1,
-          filter: "blur(0px)",
-          y: 0,
-          duration: 1,
-          stagger: 0.1,
-        },
-        0.3
-      );
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, [ready]);
-
+export function Hero() {
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -59,99 +10,91 @@ export function Hero({ ready }: HeroProps) {
   return (
     <section
       id="home"
-      ref={containerRef}
-      className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden px-6 pt-24 pb-28 text-center"
+      aria-labelledby="hero-heading"
+      className="relative overflow-hidden border-b border-stroke bg-bg pt-12 pb-16 sm:pt-16 sm:pb-24"
     >
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <HlsBackgroundVideo src={HLS_VIDEO_URL} />
-        <div className="absolute inset-0 bg-black/20" />
-        <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-bg to-transparent" />
-      </div>
-      <div className="relative z-10 flex flex-col items-center">
-        <p className="blur-in text-xs text-muted uppercase tracking-[0.3em] mb-8">
-          PORTFÓLIO &apos;26
-        </p>
+      <div
+        aria-hidden="true"
+        className="hero-ambient-glow pointer-events-none absolute inset-0"
+      />
 
-        <h1 className="name-reveal text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-display font-bold leading-[0.95] tracking-tight text-text-primary mb-6">
-          Vinícius Azeredo
+      <div className="relative z-10 mx-auto flex max-w-[1200px] flex-col items-center px-5 text-center sm:px-8 lg:px-12">
+        <div className="mb-6 flex items-center gap-3">
+          <img
+            src="/images/Vinícius_Azeredo_Img.webp"
+            alt="Retrato de Vinícius Azeredo"
+            width={56}
+            height={56}
+            fetchPriority="high"
+            decoding="async"
+            className="h-14 w-14 rounded-full border border-white/20 object-cover shadow-lg"
+          />
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#2A4158] bg-[#101820] px-4 py-2 text-xs sm:text-sm font-medium text-[#A9C7E6]">
+            <span
+              aria-hidden="true"
+              className="inline-block h-2 w-2 rounded-full bg-emerald-400"
+            />
+            <span>{PROFILE.availability}</span>
+          </div>
+        </div>
+
+        <h1
+          id="hero-heading"
+          className="font-display text-4xl sm:text-6xl md:text-7xl font-bold leading-[1.02] tracking-tight text-text-primary"
+        >
+          {PROFILE.name}
         </h1>
 
-        <p className="blur-in text-base md:text-xl text-muted mb-5">
-          Trabalho como{" "}
-          <span
-            key={roleIndex}
-            className="font-display font-semibold text-text-primary animate-role-fade-in inline-block text-xl md:text-2xl mx-1"
-          >
-            {ROLES[roleIndex]}
-          </span>{" "}
-          em produtos digitais reais.
+        <p className="mt-5 max-w-2xl text-lg sm:text-xl md:text-2xl font-medium leading-relaxed text-[#E4E4E7]">
+          Product Designer com {PROFILE.yearsExperience} de experiência focado em
+          e-commerce, CRO e produtos digitais de alta conversão.
         </p>
 
-        <p className="blur-in text-sm md:text-base text-muted max-w-md mb-12 leading-relaxed">
-          UX/UI, Product & Web Designer com mais de 5 anos de experiência em projetos reais
-          escaláveis e de alta conversão.
+        <p className="mt-3 max-w-xl text-sm sm:text-base text-muted">
+          Do discovery ao deploy: pesquisa competitiva, prototipagem no Figma,
+          análise comportamental no Microsoft Clarity e entrega em produção.
         </p>
-        <div className="blur-in inline-flex flex-wrap items-center justify-center gap-4">
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <button
             type="button"
             onClick={() => scrollTo("work")}
-            className="group relative rounded-full transition-transform duration-300 hover:scale-105"
+            className="group inline-flex items-center gap-2 rounded-full bg-text-primary px-6 py-3.5 text-sm font-semibold text-bg transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg active:translate-y-0"
           >
-            <span
+            <span>Explorar Cases</span>
+            <ArrowDown
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-[2px] rounded-full accent-gradient-animated opacity-0 transition-opacity duration-300 group-hover:opacity-100"
             />
-            <span className="relative z-10 block rounded-full bg-text-primary px-7 py-3.5 text-sm font-medium text-bg transition-colors duration-300 group-hover:bg-bg group-hover:text-text-primary">
-              Ver Cases
-            </span>
           </button>
+
           <button
             type="button"
             onClick={() => scrollTo("contact")}
-            className="group relative rounded-full transition-transform duration-300 hover:scale-105"
+            className="inline-flex items-center gap-2 rounded-full border border-stroke bg-surface px-6 py-3.5 text-sm font-medium text-text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg active:translate-y-0"
           >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-[2px] rounded-full accent-gradient-animated opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-            />
-            <span className="relative z-10 block rounded-full border-2 border-stroke bg-bg px-7 py-3.5 text-sm font-medium text-text-primary transition-colors duration-300 group-hover:border-transparent">
-              Fale comigo...
-            </span>
+            <span>Fale comigo</span>
           </button>
         </div>
-        <div className="blur-in relative mt-9 flex items-center justify-center">
-          {ready && (
-            <span
-              aria-hidden="true"
-              className="animate-avatar-pulse-intro pointer-events-none absolute -inset-2 rounded-full border-2 border-[#89AACC]/90 shadow-[0_0_20px_rgba(137,170,204,0.65)]"
-            />
-          )}
-          {ready && (
-            <span
-              aria-hidden="true"
-              className="animate-avatar-pulse pointer-events-none absolute -inset-2.5 rounded-full border border-[#89AACC]/45"
-            />
-          )}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-2 rounded-full border border-white/25"
-          />
-          <div className="relative h-[76px] w-[76px] md:h-[90px] md:w-[90px] overflow-hidden rounded-full border border-white/15 bg-surface shadow-[0_8px_30px_rgba(0,0,0,0.55)]">
-            <img
-              src="/images/Vinícius_Azeredo_Img.webp"
-              alt="Retrato de Vinícius Azeredo"
-              className="h-full w-full object-cover"
-            />
-          </div>
-        </div>
-      </div>
-      <div className="blur-in absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3">
-        <span className="text-xs text-muted uppercase tracking-[0.2em]">
-          SCROLL
-        </span>
-        <div className="relative h-10 w-px overflow-hidden bg-stroke">
-          <div className="animate-scroll-down absolute inset-x-0 top-0 h-5 accent-gradient" />
-        </div>
+
+        <ul
+          aria-label="Principais indicadores de impacto"
+          className="mt-12 grid w-full grid-cols-1 gap-4 text-left md:grid-cols-3"
+        >
+          {HERO_STATS.map((stat) => (
+            <li
+              key={stat.value}
+              className="rounded-2xl border border-stroke bg-surface p-6 transition-colors duration-200 hover:border-white/25"
+            >
+              <p className="font-display text-2xl sm:text-3xl font-bold text-[#9BC0E6]">
+                {stat.value}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                {stat.label}
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

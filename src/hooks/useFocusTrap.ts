@@ -9,10 +9,6 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(", ");
 
-/**
- * Traps keyboard Tab navigation inside a modal/dialog container while active
- * and restores focus to the previously focused element when closed.
- */
 export function useFocusTrap(
   containerRef: RefObject<HTMLElement | null>,
   active: boolean

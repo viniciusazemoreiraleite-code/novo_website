@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --font-body: 'Inter', sans-serif;
-  --font-display: 'Syne', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Syne', 'Inter', system-ui, sans-serif;
   --bg: 0 0% 4%;
   --surface: 0 0% 8%;
   --text: 0 0% 96%;
-  --muted: 0 0% 53%;
-  --stroke: 0 0% 12%;
+  --muted: 0 0% 66%;
+  --stroke: 0 0% 15%;
   --accent: 0 0% 96%;
 }
 
@@ -28,6 +28,30 @@ body {
   width: 100%;
 }
 
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid #89AACC;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  background: #f5f5f5;
+  color: #0a0a0a;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
 .accent-gradient {
   background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
 }
@@ -42,24 +66,13 @@ body {
   animation: gradient-shift 6s ease infinite;
 }
 
-@keyframes scroll-down {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(200%);
-  }
-}
-
-@keyframes role-fade-in {
-  0% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.hero-ambient-glow {
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 0%,
+    rgba(137, 170, 204, 0.14) 0%,
+    rgba(78, 133, 191, 0.05) 45%,
+    transparent 75%
+  );
 }
 
 @keyframes gradient-shift {
@@ -74,69 +87,20 @@ body {
   }
 }
 
-@keyframes avatar-pulse-intro {
-  0% {
-    transform: scale(1);
-    opacity: 0;
-  }
-  12% {
-    transform: scale(1.04);
-    opacity: 0.95;
-  }
-  100% {
-    transform: scale(1.55);
-    opacity: 0;
-  }
-}
-
-@keyframes avatar-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.5;
-  }
-  70% {
-    transform: scale(1.26);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.26);
-    opacity: 0;
-  }
-}
-
-.animate-scroll-down {
-  animation: scroll-down 1.5s ease-in-out infinite;
-}
-
-.animate-role-fade-in {
-  animation: role-fade-in 0.4s ease-out forwards;
-}
-
-.animate-avatar-pulse-intro {
-  animation: avatar-pulse-intro 1.55s cubic-bezier(0.16, 1, 0.3, 1) 0.85s 1 both;
-}
-
-.animate-avatar-pulse {
-  animation: avatar-pulse 3.2s cubic-bezier(0.2, 0.8, 0.2, 1) 2.2s infinite;
-}
-
-.halftone-overlay {
-  background-image: radial-gradient(circle, #000 1px, transparent 1px);
-  background-size: 4px 4px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .accent-gradient-animated,
-  .animate-scroll-down,
-  .animate-role-fade-in,
-  .animate-avatar-pulse-intro,
-  .animate-avatar-pulse {
+  .accent-gradient-animated {
     animation: none !important;
   }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
-
-

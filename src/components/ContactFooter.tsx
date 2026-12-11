@@ -1,118 +1,57 @@
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { HLS_VIDEO_URL, PROFILE } from "@/data/content";
-import { HlsBackgroundVideo } from "./HlsBackgroundVideo";
-
-const MARQUEE_PHRASE = "DESIGN QUE ESCALA E CONVERTE • ";
-const MARQUEE_REPEATS = Array.from({ length: 10 }, (_, i) => i);
+import { ArrowUpRight } from "lucide-react";
+import { PROFILE } from "@/data/content";
 
 const SOCIAL_LINKS = [
-  { label: "Behance", href: PROFILE.behance },
   { label: "LinkedIn", href: PROFILE.linkedin },
+  { label: "Behance", href: PROFILE.behance },
+  { label: "Currículo PDF", href: PROFILE.resumePdf },
 ];
 
 export function ContactFooter() {
-  const marqueeTrackRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const track = marqueeTrackRef.current;
-    if (!track) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const ctx = gsap.context(() => {
-      gsap.to(track, {
-        xPercent: -50,
-        duration: 40,
-        ease: "none",
-        repeat: -1,
-      });
-    }, track);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <footer
       id="contact"
-      className="relative overflow-hidden border-t border-stroke bg-bg pt-16 md:pt-20 pb-8 md:pb-12"
+      className="relative overflow-hidden border-t border-stroke bg-bg pt-16 pb-10 md:pt-20 md:pb-12"
     >
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <HlsBackgroundVideo src={HLS_VIDEO_URL} flipped lazy />
-        <div className="absolute inset-0 bg-black/60" />
-        <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-bg to-transparent" />
-      </div>
-      <div className="relative z-10 mb-14 md:mb-20 overflow-hidden border-y border-white/10 py-5">
-        <div
-          ref={marqueeTrackRef}
-          className="flex w-max whitespace-nowrap will-change-transform"
-        >
-          <div className="flex shrink-0 items-center">
-            {MARQUEE_REPEATS.map((idx) => (
-              <span
-                key={`a-${idx}`}
-                className="font-display text-4xl sm:text-5xl md:text-6xl tracking-tight text-text-primary/85 pr-6"
-              >
-                {MARQUEE_PHRASE}
-              </span>
-            ))}
-          </div>
-          <div className="flex shrink-0 items-center" aria-hidden="true">
-            {MARQUEE_REPEATS.map((idx) => (
-              <span
-                key={`b-${idx}`}
-                className="font-display text-4xl sm:text-5xl md:text-6xl tracking-tight text-text-primary/85 pr-6"
-              >
-                {MARQUEE_PHRASE}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="relative z-10 mx-auto flex max-w-[1200px] flex-col items-center px-6 text-center md:px-10 lg:px-16">
-        <span className="text-xs uppercase tracking-[0.3em] text-muted">
+      <div className="mx-auto flex max-w-[1200px] flex-col items-center px-5 text-center sm:px-8 lg:px-12">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9BC0E6]">
           Vamos Conversar
-        </span>
-        <h2 className="mt-4 max-w-xl font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-text-primary">
-          Tem um projeto em mente?
+        </p>
+        <h2 className="mt-3 max-w-2xl font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-text-primary">
+          Procurando um Product Designer focado em conversão?
         </h2>
 
         <a
           href={`mailto:${PROFILE.email}`}
-          className="group relative mt-8 inline-flex rounded-full transition-transform duration-300 hover:scale-105"
+          className="group mt-8 inline-flex max-w-full items-center gap-2 rounded-full border border-stroke bg-surface px-6 py-4 text-sm sm:text-base font-medium text-text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg break-all sm:break-normal"
         >
-          <span
+          <span>{PROFILE.email}</span>
+          <ArrowUpRight
+            className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-[2px] rounded-full accent-gradient-animated opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           />
-          <span className="relative z-10 inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-surface/90 px-5 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-base text-text-primary backdrop-blur-md transition-colors duration-300 group-hover:border-transparent break-all sm:break-normal">
-            <span>{PROFILE.email}</span>
-            <span className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-              ↗
-            </span>
-          </span>
         </a>
       </div>
-      <div className="relative z-10 mx-auto mt-16 md:mt-24 flex max-w-[1200px] flex-col sm:flex-row items-center justify-between gap-6 border-t border-white/10 px-6 pt-8 md:px-10 lg:px-16">
-        <div className="flex flex-wrap items-center justify-center gap-6">
+
+      <div className="mx-auto mt-14 flex max-w-[1200px] flex-col items-center justify-between gap-4 border-t border-stroke px-5 pt-8 sm:flex-row sm:px-8 lg:px-12">
+        <nav aria-label="Links sociais" className="flex flex-wrap items-center gap-6">
           {SOCIAL_LINKS.map((link) => (
             <a
               key={link.label}
               href={link.href}
               target="_blank"
-              rel="noreferrer"
-              className="text-xs sm:text-sm text-muted transition-colors duration-200 hover:text-text-primary"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-medium text-muted transition-colors duration-200 hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
             >
-              {link.label}
+              <span>{link.label}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           ))}
-        </div>
-        <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm text-text-primary/90">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-          </span>
-          <span>Disponível para projetos</span>
-        </div>
+        </nav>
+
+        <p className="text-xs sm:text-sm text-muted">
+          © 2026 {PROFILE.name} · {PROFILE.city} · {PROFILE.availability}
+        </p>
       </div>
     </footer>
   );

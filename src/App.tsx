@@ -1,26 +1,30 @@
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence, MotionConfig } from "framer-motion";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "@/pages/Index";
 
-function AnimatedRoutes() {
-  const location = useLocation();
-  return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<Index />} />
-        <Route path="*" element={<Index />} />
-      </Routes>
-    </AnimatePresence>
-  );
-}
+const CaseStudy = lazy(() => import("@/pages/CaseStudy"));
 
 export function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <AnimatedRoutes />
-      </BrowserRouter>
-    </MotionConfig>
+    <BrowserRouter>
+      <Suspense
+        fallback={
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex min-h-screen items-center justify-center bg-bg text-sm text-muted"
+          >
+            Carregando...
+          </div>
+        }
+      >
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="/case/:slug" element={<CaseStudy />} />
+          <Route path="*" element={<Index />} />
+        </Routes>
+      </Suspense>
+    </BrowserRouter>
   );
 }
 

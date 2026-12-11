@@ -1,111 +1,157 @@
 import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { PROFILE } from "@/data/content";
 
-type NavKey = "Início" | "Cases" | "Experiência";
+type NavKey = "Cases" | "Experiência" | "Contato";
 
 const NAV_ITEMS: { label: NavKey; targetId: string }[] = [
-  { label: "Início", targetId: "home" },
   { label: "Cases", targetId: "work" },
   { label: "Experiência", targetId: "experiencia" },
+  { label: "Contato", targetId: "contact" },
 ];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState<NavKey>("Início");
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === "/";
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 100);
-
-      const workEl = document.getElementById("work");
-      const expEl = document.getElementById("experiencia");
-      const scrollMid = window.scrollY + window.innerHeight * 0.35;
-
-      if (expEl && scrollMid >= expEl.offsetTop) {
-        setActive("Experiência");
-      } else if (workEl && scrollMid >= workEl.offsetTop) {
-        setActive("Cases");
-      } else {
-        setActive("Início");
-      }
-    };
-
+    const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollTo = (id: string, key?: NavKey) => {
-    if (key) setActive(key);
-    const el = document.getElementById(id);
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
+
+  const handleSectionNav = (targetId: string) => {
+    setMobileOpen(false);
+    if (!isHome) {
+      navigate(`/#${targetId}`);
+      return;
+    }
+    const el = document.getElementById(targetId);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 md:pt-6 px-3 sm:px-4 pointer-events-none">
-      <nav
-        aria-label="Primary navigation"
-        className={`pointer-events-auto inline-flex max-w-full items-center rounded-full backdrop-blur-md border border-white/10 bg-surface px-1.5 sm:px-2 py-1.5 sm:py-2 transition-shadow duration-300 ${
-          scrolled ? "shadow-md shadow-black/10" : ""
-        }`}
-      >
-        <button
-          type="button"
-          onClick={() => scrollTo("home", "Início")}
-          aria-label="Voltar ao topo"
-          className="group relative flex h-9 w-9 items-center justify-center rounded-full p-[1.5px] transition-transform duration-300 hover:scale-110"
+    <header
+      className={`sticky top-0 z-50 w-full border-b transition-colors duration-200 ${
+        scrolled || mobileOpen
+          ? "border-stroke bg-bg/95 backdrop-blur-md"
+          : "border-transparent bg-bg/80 backdrop-blur-sm"
+      }`}
+    >
+      <div className="mx-auto flex h-16 sm:h-20 max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-8 lg:px-12">
+        <Link
+          to="/"
+          aria-label="Vinícius Azeredo, voltar para a página inicial"
+          className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full py-1 text-text-primary transition-colors duration-200 hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
         >
-          <span className="absolute inset-0 rounded-full accent-gradient transition-opacity duration-300 group-hover:opacity-0" />
-          <span className="absolute inset-0 rounded-full accent-gradient-reverse opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-          <span className="relative z-10 flex h-full w-full items-center justify-center rounded-full bg-bg font-display text-[13px] text-text-primary">
-            VA
+          <span className="font-display text-base font-bold tracking-tight">
+            {PROFILE.name}
           </span>
-        </button>
-        <span
-          aria-hidden="true"
-          className="hidden sm:block w-px h-5 bg-stroke mx-1"
-        />
-        <div className="flex items-center gap-0.5 sm:gap-1 ml-1 sm:ml-0">
-          {NAV_ITEMS.map((item) => {
-            const isActive = active === item.label;
-            return (
+        </Link>
+
+        <nav
+          aria-label="Navegação principal"
+          className="hidden md:flex items-center gap-2"
+        >
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.label}
+              type="button"
+              onClick={() => handleSectionNav(item.targetId)}
+              className="rounded-full px-4 py-2 text-sm font-medium text-muted transition-colors duration-200 hover:bg-surface hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            >
+              {item.label}
+            </button>
+          ))}
+
+          <a
+            href={PROFILE.resumePdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-1 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-stroke bg-surface px-4 py-2 text-sm font-medium text-text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+          >
+            <span>Baixar CV</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </nav>
+
+        <div className="flex items-center gap-2 md:hidden">
+          <a
+            href={PROFILE.resumePdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-stroke bg-surface px-3 py-1.5 text-xs font-medium text-text-primary transition-colors hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+          >
+            <span>CV</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-menu"
+            aria-label={mobileOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stroke bg-surface text-text-primary transition-colors hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {mobileOpen && (
+        <nav
+          id="mobile-nav-menu"
+          aria-label="Menu mobile"
+          className="border-t border-stroke bg-bg px-4 py-4 md:hidden"
+        >
+          <div className="flex flex-col gap-1">
+            {NAV_ITEMS.map((item) => (
               <button
                 key={item.label}
                 type="button"
-                onClick={() => scrollTo(item.targetId, item.label)}
-                className={`text-[11px] sm:text-sm rounded-full px-2.5 sm:px-4 py-1.5 sm:py-2 whitespace-nowrap transition-colors duration-200 ${
-                  isActive
-                    ? "text-text-primary bg-stroke/50"
-                    : "text-muted hover:text-text-primary hover:bg-stroke/50"
-                }`}
+                onClick={() => handleSectionNav(item.targetId)}
+                className="w-full rounded-xl px-4 py-3 text-left text-sm font-medium text-text-primary transition-colors hover:bg-surface hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
               >
                 {item.label}
               </button>
-            );
-          })}
-        </div>
-        <span
-          aria-hidden="true"
-          className="hidden sm:block w-px h-5 bg-stroke mx-1"
-        />
-        <button
-          type="button"
-          onClick={() => scrollTo("contact")}
-          className="group relative ml-1 sm:ml-0 rounded-full text-xs sm:text-sm text-text-primary"
-        >
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-[2px] rounded-full accent-gradient-animated opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          />
-          <span className="relative z-10 inline-flex items-center gap-1 rounded-full bg-surface px-2.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-sm whitespace-nowrap backdrop-blur-md">
-            <span>Contato</span>
-            <span className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-              ↗
-            </span>
-          </span>
-        </button>
-      </nav>
+            ))}
+            <a
+              href={PROFILE.resumePdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-stroke bg-surface px-4 py-3 text-sm font-medium text-text-primary transition-colors hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+            >
+              <span>Baixar currículo (PDF)</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

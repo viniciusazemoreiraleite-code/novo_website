@@ -4,17 +4,17 @@
     {
       "source": "/index.html",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/home",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     }
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|images/|robots\\.txt|sitemap\\.xml|og-hero\\.png).*)",
+      "source": "/((?!assets/|images/|robots\\.txt|sitemap\\.xml|og-hero\\.webp).*)",
       "destination": "/index.html"
     }
   ],
