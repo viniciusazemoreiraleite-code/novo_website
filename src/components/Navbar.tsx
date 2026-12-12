@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { type MouseEvent, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { PROFILE } from "@/data/content";
@@ -38,6 +38,17 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [mobileOpen]);
 
+  const handleLogoClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    setMobileOpen(false);
+    if (isHome) {
+      e.preventDefault();
+      if (location.hash) {
+        navigate("/", { replace: true });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   const handleSectionNav = (targetId: string) => {
     setMobileOpen(false);
     if (!isHome) {
@@ -61,6 +72,7 @@ export function Navbar() {
       <div className="mx-auto flex h-16 sm:h-20 max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-8 lg:px-12">
         <Link
           to="/"
+          onClick={handleLogoClick}
           aria-label="Vinícius Azeredo, voltar para a página inicial"
           className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full py-1 text-text-primary transition-colors duration-200 hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
         >
