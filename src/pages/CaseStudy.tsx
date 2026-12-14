@@ -58,12 +58,12 @@ export function CaseStudy() {
 
       <Navbar />
 
-      <main id="case-content" className="pb-16 pt-8 sm:pt-12">
+      <main id="case-content" className="w-full overflow-x-clip pb-16 pt-8 sm:pt-12">
         <article className="mx-auto max-w-[1120px] px-5 sm:px-8 lg:px-12">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
             <Link
               to="/"
-              className="group inline-flex items-center gap-2 rounded-full border border-stroke bg-surface px-4 py-2 text-sm font-medium text-[#9BC0E6] transition-all duration-200 hover:-translate-x-0.5 hover:border-[#89AACC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-stroke bg-surface px-4 py-2 text-sm font-medium text-[#9BC0E6] transition-all duration-200 hover:-translate-x-0.5 hover:border-[#89AACC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
             >
               <ArrowLeft
                 className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5"
@@ -77,11 +77,11 @@ export function CaseStudy() {
             </span>
           </div>
 
-          <header className="border-b border-stroke pb-10">
+          <div className="border-b border-stroke pb-10">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9BC0E6]">
               {work.role} · {work.period}
             </p>
-            <h1 className="mt-3 font-display text-3xl sm:text-5xl md:text-6xl font-bold leading-[1.08] tracking-tight text-text-primary">
+            <h1 className="mt-3 break-words font-display text-3xl sm:text-5xl md:text-6xl font-bold leading-[1.08] tracking-tight text-text-primary">
               {work.headline}
             </h1>
             <p className="mt-5 max-w-3xl text-base sm:text-lg leading-relaxed text-muted">
@@ -129,7 +129,7 @@ export function CaseStudy() {
                 </dd>
               </div>
             </dl>
-          </header>
+          </div>
 
           {work.metrics.length > 0 && (
             <section
@@ -172,7 +172,7 @@ export function CaseStudy() {
                 </p>
                 <h2
                   id={`section-${section.number}`}
-                  className="mt-2 font-display text-2xl sm:text-3xl font-bold text-text-primary"
+                  className="mt-2 break-words font-display text-2xl sm:text-3xl font-bold text-text-primary"
                 >
                   {section.title}
                 </h2>
@@ -193,6 +193,9 @@ export function CaseStudy() {
                     <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9BC0E6]">
                       Paleta de cores aplicada
                     </h3>
+                    <p role="status" aria-live="polite" className="sr-only">
+                      {copiedHex ? `Código ${copiedHex} copiado para a área de transferência.` : ""}
+                    </p>
                     <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
                       {section.colorPalette.map((swatch) => {
                         const isCopied = copiedHex === swatch.hex;
@@ -405,20 +408,20 @@ export function CaseStudy() {
           >
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full py-2 text-sm font-medium text-muted transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
             >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Voltar para todos os cases</span>
             </Link>
 
             {nextWork && (
               <Link
                 to={`/case/${nextWork.slug}`}
-                className="group inline-flex items-center gap-2 rounded-full bg-text-primary px-5 py-3 text-sm font-semibold text-bg transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111922]"
+                className="group inline-flex min-h-[44px] max-w-full items-center justify-center gap-2 rounded-full bg-text-primary px-5 py-3 text-center text-sm font-semibold text-bg transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111922]"
               >
                 <span>Próximo case: {nextWork.title}</span>
                 <ArrowRight
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
                   aria-hidden="true"
                 />
               </Link>

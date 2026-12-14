@@ -51,7 +51,7 @@ export function Index() {
 
       <Navbar />
 
-      <main id="main-content">
+      <main id="main-content" className="w-full overflow-x-clip">
         <Hero />
         <SelectedWorks />
         <ExperienceAndTools />

@@ -9,10 +9,15 @@ import {
 } from "@/data/content";
 
 function StackTiltCard({ label }: { label: string }) {
-  const [transform, setTransform] = useState("perspective(420px) rotateX(0deg) rotateY(0deg)");
+  const [transform, setTransform] = useState<string | undefined>(undefined);
 
   const handleMouseMove = (e: MouseEvent<HTMLLIElement>) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
+      return;
+    }
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
@@ -24,15 +29,15 @@ function StackTiltCard({ label }: { label: string }) {
   };
 
   const handleMouseLeave = () => {
-    setTransform("perspective(420px) rotateX(0deg) rotateY(0deg) translateY(0px)");
+    setTransform(undefined);
   };
 
   return (
     <li
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{ transform }}
-      className="cursor-default select-none rounded-xl border border-stroke bg-bg px-3.5 py-2 text-xs sm:text-sm font-medium text-text-primary transition-[transform,border-color,color] duration-200 ease-out will-change-transform hover:border-[#89AACC]/60 hover:text-[#9BC0E6]"
+      style={transform ? { transform } : undefined}
+      className="cursor-default select-none rounded-xl border border-stroke bg-bg px-3.5 py-2 text-xs sm:text-sm font-medium text-text-primary transition-[transform,border-color,color] duration-200 ease-out hover:border-[#89AACC]/60 hover:text-[#9BC0E6]"
     >
       {label}
     </li>
@@ -44,7 +49,7 @@ export function ExperienceAndTools() {
     <section
       id="experiencia"
       aria-labelledby="experience-heading"
-      className="border-t border-stroke bg-bg py-16 md:py-24"
+      className="overflow-x-clip border-t border-stroke bg-bg py-16 md:py-24"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
         <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -54,7 +59,7 @@ export function ExperienceAndTools() {
             </p>
             <h2
               id="experience-heading"
-              className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-text-primary"
+              className="mt-3 break-words font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-text-primary"
             >
               Experiência Profissional &amp; Ferramentas
             </h2>
@@ -68,7 +73,7 @@ export function ExperienceAndTools() {
             href={PROFILE.resumePdf}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex self-start items-center gap-2 rounded-full border border-stroke bg-surface px-5 py-2.5 text-sm font-medium text-text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg sm:self-auto"
+            className="inline-flex min-h-[44px] self-start items-center gap-2 rounded-full border border-stroke bg-surface px-5 py-2.5 text-sm font-medium text-text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg sm:self-auto"
           >
             <span>Baixar currículo (PDF)</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -85,7 +90,7 @@ export function ExperienceAndTools() {
             {EXPERIENCE_ITEMS.map((exp) => (
               <article
                 key={`${exp.company}-${exp.period}`}
-                className="flex flex-col justify-between rounded-2xl border border-stroke bg-surface p-6 transition-colors duration-200 hover:border-white/25"
+                className="flex min-w-0 flex-col justify-between rounded-2xl border border-stroke bg-surface p-6 transition-colors duration-200 hover:border-white/25"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -111,7 +116,7 @@ export function ExperienceAndTools() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="rounded-2xl border border-stroke bg-surface p-6 md:p-7 lg:col-span-6">
+          <div className="min-w-0 overflow-hidden rounded-2xl border border-stroke bg-surface p-6 md:p-7 lg:col-span-6">
             <div className="mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#9BC0E6]">
               <Wrench className="h-4 w-4" aria-hidden="true" />
               <span>Stack de Produto &amp; Design</span>
@@ -124,7 +129,7 @@ export function ExperienceAndTools() {
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-stroke bg-surface p-6 md:p-7 lg:col-span-6">
+          <div className="min-w-0 rounded-2xl border border-stroke bg-surface p-6 md:p-7 lg:col-span-6">
             <div className="mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#9BC0E6]">
               <GraduationCap className="h-4 w-4" aria-hidden="true" />
               <span>Formação &amp; Cursos</span>

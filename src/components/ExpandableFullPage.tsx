@@ -60,7 +60,7 @@ export function ExpandableFullPage({
           type="button"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
-          className="inline-flex items-center gap-2 rounded-full border border-stroke bg-bg px-4 py-2.5 text-xs sm:text-sm font-medium text-text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-stroke bg-bg px-4 py-2.5 text-xs sm:text-sm font-medium text-text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
         >
           <span>{expanded ? collapseButtonLabel : expandButtonLabel}</span>
           {expanded ? (
@@ -76,17 +76,26 @@ export function ExpandableFullPage({
           style={{ maxHeight: expanded ? "5200px" : "300px" }}
           className="overflow-hidden transition-[max-height] duration-700 ease-out"
         >
-          <button
-            type="button"
-            onClick={() => {
-              if (!expanded) setExpanded(true);
-              else setZoomed(true);
-            }}
-            className="group relative block w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#89AACC]"
-            aria-label={
-              expanded ? `Ampliar imagem: ${alt}` : `Expandir imagem: ${alt}`
-            }
-          >
+          {expanded ? (
+            <button
+              type="button"
+              onClick={() => setZoomed(true)}
+              className="group relative block w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#89AACC]"
+              aria-label={`Ampliar imagem: ${alt}`}
+            >
+              <img
+                src={src}
+                alt={alt}
+                loading="lazy"
+                decoding="async"
+                className="block h-auto w-full"
+              />
+              <span className="pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-bg/90 px-3 py-1.5 text-xs font-medium text-text-primary opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100">
+                <ZoomIn className="h-3.5 w-3.5 text-[#9BC0E6]" aria-hidden="true" />
+                <span>Clique para ampliar</span>
+              </span>
+            </button>
+          ) : (
             <img
               src={src}
               alt={alt}
@@ -94,24 +103,19 @@ export function ExpandableFullPage({
               decoding="async"
               className="block h-auto w-full"
             />
-            {expanded && (
-              <span className="pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-bg/90 px-3 py-1.5 text-xs font-medium text-text-primary opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100">
-                <ZoomIn className="h-3.5 w-3.5 text-[#9BC0E6]" aria-hidden="true" />
-                <span>Clique para ampliar</span>
-              </span>
-            )}
-          </button>
+          )}
         </div>
 
         {!expanded && (
-          <div className="absolute inset-x-0 bottom-0 flex h-36 items-end justify-center bg-gradient-to-t from-bg via-bg/90 to-transparent pb-5">
+          <div className="absolute inset-x-0 bottom-0 flex h-36 items-end justify-center bg-gradient-to-t from-bg via-bg/90 to-transparent px-4 pb-5">
             <button
               type="button"
               onClick={() => setExpanded(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-[#3A5572] bg-surface px-5 py-2.5 text-xs sm:text-sm font-semibold text-text-primary shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              aria-expanded={false}
+              className="inline-flex min-h-[44px] max-w-full items-center justify-center gap-2 rounded-full border border-[#3A5572] bg-surface px-5 py-2.5 text-center text-xs sm:text-sm font-semibold text-text-primary shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
             >
               <span>{overlayButtonLabel}</span>
-              <ChevronDown className="h-4 w-4 text-[#9BC0E6]" aria-hidden="true" />
+              <ChevronDown className="h-4 w-4 shrink-0 text-[#9BC0E6]" aria-hidden="true" />
             </button>
           </div>
         )}
@@ -122,7 +126,7 @@ export function ExpandableFullPage({
           <button
             type="button"
             onClick={() => setZoomed(true)}
-            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs sm:text-sm font-medium text-[#9BC0E6] transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-2 text-xs sm:text-sm font-medium text-[#9BC0E6] transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
           >
             <ZoomIn className="h-4 w-4" aria-hidden="true" />
             <span>Abrir em tela cheia</span>
@@ -130,7 +134,8 @@ export function ExpandableFullPage({
           <button
             type="button"
             onClick={() => setExpanded(false)}
-            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs sm:text-sm font-medium text-muted transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+            aria-expanded={true}
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-2 text-xs sm:text-sm font-medium text-muted transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
           >
             <span>{footerCollapseLabel}</span>
             <ChevronUp className="h-4 w-4" aria-hidden="true" />

@@ -63,7 +63,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full border-b transition-colors duration-200 ${
+      className={`sticky top-0 z-50 w-full max-w-full overflow-x-clip border-b transition-colors duration-200 ${
         scrolled || mobileOpen
           ? "border-stroke bg-bg/95 backdrop-blur-md"
           : "border-transparent bg-bg/80 backdrop-blur-sm"
@@ -74,7 +74,7 @@ export function Navbar() {
           to="/"
           onClick={handleLogoClick}
           aria-label="Vinícius Azeredo, voltar para a página inicial"
-          className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full py-1 text-text-primary transition-colors duration-200 hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+          className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full py-1 text-text-primary transition-colors duration-200 hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
         >
           <span className="font-display text-base font-bold tracking-tight">
             {PROFILE.name}
@@ -107,12 +107,12 @@ export function Navbar() {
           </a>
         </nav>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex shrink-0 items-center gap-2 md:hidden">
           <a
             href={PROFILE.resumePdf}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-stroke bg-surface px-3 py-1.5 text-xs font-medium text-text-primary transition-colors hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+            className="inline-flex min-h-[44px] items-center gap-1 whitespace-nowrap rounded-full border border-stroke bg-surface px-3.5 py-2 text-xs font-medium text-text-primary transition-colors hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
           >
             <span>CV</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -124,7 +124,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stroke bg-surface text-text-primary transition-colors hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-stroke bg-surface text-text-primary transition-colors hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />

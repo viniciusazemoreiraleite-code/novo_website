@@ -19,7 +19,7 @@ export function Hero() {
       />
 
       <div className="relative z-10 mx-auto flex max-w-[1200px] flex-col items-center px-5 text-center sm:px-8 lg:px-12">
-        <div className="mb-6 flex items-center gap-3">
+        <div className="mb-6 flex flex-wrap items-center justify-center gap-3">
           <img
             src="/images/Vinícius_Azeredo_Img.webp"
             alt="Retrato de Vinícius Azeredo"
@@ -27,12 +27,12 @@ export function Hero() {
             height={56}
             fetchPriority="high"
             decoding="async"
-            className="h-14 w-14 rounded-full border border-white/20 object-cover shadow-lg"
+            className="h-14 w-14 shrink-0 rounded-full border border-white/20 object-cover shadow-lg"
           />
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#2A4158] bg-[#101820] px-4 py-2 text-xs sm:text-sm font-medium text-[#A9C7E6]">
+          <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#2A4158] bg-[#101820] px-4 py-2 text-xs sm:text-sm font-medium text-[#A9C7E6]">
             <span
               aria-hidden="true"
-              className="inline-block h-2 w-2 rounded-full bg-emerald-400"
+              className="inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-400"
             />
             <span>{PROFILE.availability}</span>
           </div>
@@ -40,7 +40,7 @@ export function Hero() {
 
         <h1
           id="hero-heading"
-          className="font-display text-4xl sm:text-6xl md:text-7xl font-bold leading-[1.02] tracking-tight text-text-primary"
+          className="max-w-full break-words font-display text-4xl sm:text-6xl md:text-7xl font-bold leading-[1.02] tracking-tight text-text-primary"
         >
           {PROFILE.name}
         </h1>
@@ -84,7 +84,7 @@ export function Hero() {
           {HERO_STATS.map((stat) => (
             <li
               key={stat.value}
-              className="rounded-2xl border border-stroke bg-surface p-6 transition-colors duration-200 hover:border-white/25"
+              className="min-w-0 rounded-2xl border border-stroke bg-surface p-6 transition-colors duration-200 hover:border-white/25"
             >
               <p className="font-display text-2xl sm:text-3xl font-bold text-[#9BC0E6]">
                 {stat.value}

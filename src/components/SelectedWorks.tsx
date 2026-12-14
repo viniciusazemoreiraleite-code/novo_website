@@ -10,7 +10,7 @@ export function SelectedWorks() {
     <section
       id="work"
       aria-labelledby="cases-heading"
-      className="bg-bg py-16 md:py-24"
+      className="overflow-x-clip bg-bg py-16 md:py-24"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
         <div className="mb-10 max-w-2xl md:mb-12">
@@ -19,7 +19,7 @@ export function SelectedWorks() {
           </p>
           <h2
             id="cases-heading"
-            className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-text-primary"
+            className="mt-3 break-words font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-text-primary"
           >
             Decisões de produto com impacto medido
           </h2>
@@ -41,7 +41,7 @@ export function SelectedWorks() {
                 aria-label={`Abrir estudo de caso completo: ${work.headline}`}
                 className="grid grid-cols-1 gap-6 p-5 sm:p-7 lg:grid-cols-12 lg:items-center lg:gap-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#89AACC]"
               >
-                <div className="overflow-hidden rounded-2xl border border-stroke bg-bg lg:col-span-5">
+                <div className="min-w-0 overflow-hidden rounded-2xl border border-stroke bg-bg lg:col-span-5">
                   <img
                     src={work.image}
                     alt={work.imageAlt}
@@ -53,12 +53,12 @@ export function SelectedWorks() {
                   />
                 </div>
 
-                <div className="flex flex-col justify-between lg:col-span-7">
+                <div className="flex min-w-0 flex-col justify-between lg:col-span-7">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9BC0E6]">
                       {work.role} · {work.period}
                     </p>
-                    <h3 className="mt-3 font-display text-2xl sm:text-3xl font-bold leading-snug text-text-primary transition-colors duration-200 group-hover:text-white">
+                    <h3 className="mt-3 break-words font-display text-2xl sm:text-3xl font-bold leading-snug text-text-primary transition-colors duration-200 group-hover:text-white">
                       {work.headline}
                     </h3>
                     <p className="mt-3 text-sm sm:text-base leading-relaxed text-muted">
@@ -107,7 +107,7 @@ export function SelectedWorks() {
             {complementaryWorks.map((work) => (
               <article
                 key={work.id}
-                className="group overflow-hidden rounded-2xl border border-stroke bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3A5572]"
+                className="group min-w-0 overflow-hidden rounded-2xl border border-stroke bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3A5572]"
               >
                 <Link
                   to={`/case/${work.slug}`}

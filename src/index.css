@@ -18,6 +18,8 @@ html {
   color: hsl(var(--text));
   scroll-behavior: smooth;
   overflow-x: clip;
+  max-width: 100%;
+  overscroll-behavior-x: none;
 }
 
 body {
@@ -25,7 +27,14 @@ body {
   color: hsl(var(--text));
   font-family: var(--font-body);
   overflow-x: clip;
+  max-width: 100%;
   width: 100%;
+  overscroll-behavior-x: none;
+}
+
+#root {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 :where(a, button, summary, [tabindex]):focus-visible {
