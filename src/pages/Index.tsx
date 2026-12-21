@@ -13,7 +13,7 @@ export function Index() {
   useEffect(() => {
     const title = "Vinícius Azeredo | Product Designer · E-Commerce & CRO";
     const description =
-      "Designer há 5+ anos, com os últimos 3 dedicados a Product Design, e-commerce e CRO. Estudos de caso com métricas reais: Hipromed e Metropax.";
+      "Designer com 5+ anos, sendo 3 anos em UX/UI e Product Design para produtos digitais e e-commerces. Estudos de caso com métricas reais: Hipromed e Metropax.";
     const url = "https://viniciusazeredo.vercel.app/";
     const image = "https://viniciusazeredo.vercel.app/og-hero.webp";
 

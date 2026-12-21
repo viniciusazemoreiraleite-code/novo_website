@@ -42,10 +42,10 @@ export function Hero() {
           {PROFILE.name}
         </h1>
 
-        <p className="mt-5 max-w-[54ch] text-base sm:text-lg leading-relaxed text-[#E4E4E7]">
-          Designer há 5+ anos, com os últimos 3 focados em e-commerce e
-          conversão. Levo projetos da pesquisa e prototipagem no Figma à análise
-          no Clarity e entrega em produção.
+        <p className="mt-5 max-w-[58ch] text-base sm:text-lg leading-relaxed text-[#E4E4E7]">
+          Designer com 5+ anos de experiência, sendo 3 em UX/UI e Product Design
+          para produtos digitais e e-commerces. Levo projetos da pesquisa e
+          prototipagem no Figma à análise no Clarity e entrega em produção.
         </p>
 
         <p className="mt-4 inline-flex flex-wrap items-center justify-center gap-1.5 text-xs sm:text-sm font-medium text-[#D4D4D8]">

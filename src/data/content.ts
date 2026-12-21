@@ -93,7 +93,7 @@ export const PROFILE = {
 };
 
 export const ABOUT_PARAGRAPHS = [
-  "Sou designer há mais de 5 anos, formado em Design Gráfico pela UNA. Comecei em design gráfico e comunicação visual e, nos últimos 3 anos, direcionei minha atuação para UX/UI e Product Design, com foco em e-commerce e CRO.",
+  "Sou designer há mais de 5 anos, formado em Design Gráfico pela UNA, sendo 3 anos em UX/UI e Product Design para produtos digitais e e-commerces, com foco em conversão.",
   "Na Metropax, criei do zero uma landing page de planos focada em conversão para tráfego pago, com +45% na geração de leads nas 4 semanas seguintes ao lançamento, em relação à base do período anterior, quando a LP ainda não existia. Na Hipromed, estruturei um e-commerce B2C a partir de uma operação dependente de WhatsApp, reduzindo o tempo de espera em 40% e as desistências em 15%.",
   "No dia a dia, combino repertório visual, pensamento de conversão e leitura de dados comportamentais: pesquisa competitiva, arquitetura da informação, prototipagem no Figma e análise de Clarity, Hotjar e Analytics. Também uso IA generativa no fluxo de design e atuo com front-end (HTML e CSS) quando a entrega pede.",
 ];

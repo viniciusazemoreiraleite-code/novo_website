@@ -1,6 +1,6 @@
 # Vinícius Azeredo: Portfólio (Product Designer, E-Commerce e CRO)
 
-Portfólio pessoal de Vinícius Azeredo. Designer há 5+ anos, com os últimos 3 focados em produtos digitais, e-commerce e CRO.
+Portfólio pessoal de Vinícius Azeredo. Designer com 5+ anos, sendo 3 anos em UX/UI e Product Design para produtos digitais e e-commerces.
 
 **Site publicado:** [viniciusazeredo.vercel.app](https://viniciusazeredo.vercel.app/)
 

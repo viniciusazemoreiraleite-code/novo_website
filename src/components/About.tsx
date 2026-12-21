@@ -1,4 +1,4 @@
-import { ABOUT_PARAGRAPHS, PROFILE } from "@/data/content";
+import { ABOUT_PARAGRAPHS } from "@/data/content";
 
 export function About() {
   return (
@@ -17,8 +17,7 @@ export function About() {
               Sobre mim
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              {PROFILE.totalDesignExperience} em design, com os últimos{" "}
-              {PROFILE.yearsExperience} focados em UX/UI, e-commerce e CRO.
+              5+ anos em design, sendo 3 em UX/UI, e-commerce e CRO.
             </p>
           </div>
 
