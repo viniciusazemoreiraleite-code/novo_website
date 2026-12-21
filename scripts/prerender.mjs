@@ -45,7 +45,7 @@ function buildCaseJsonLd(work, profile) {
           "@type": "Person",
           "@id": `${SITE_URL}/#person`,
           name: profile.name,
-          jobTitle: profile.role,
+          jobTitle: "Product Designer",
           url: `${SITE_URL}/`,
           sameAs: [profile.linkedin, profile.behance],
         },
@@ -60,7 +60,7 @@ function buildCaseJsonLd(work, profile) {
           image,
           author: { "@id": `${SITE_URL}/#person` },
           publisher: { "@id": `${SITE_URL}/#person` },
-          dateModified: "2026-12-20",
+          dateModified: "2026-12-21",
           keywords: work.deliverables.join(", "),
           about: work.category,
         },
@@ -94,7 +94,6 @@ function injectAppHtml(template, appHtml) {
     '<div id="root"></div>',
     `<div id="root">${appHtml}</div>`
   );
-  // Remove the large home <noscript> fallback now that real HTML is prerendered in #root
   out = out.replace(/<noscript>\s*<header>[\s\S]*?<\/noscript>/i, "");
   return out;
 }
@@ -106,13 +105,11 @@ async function run() {
   const ssrEntryUrl = pathToFileURL(path.join(ssrDir, "entry-server.js")).href;
   const { render, SELECTED_WORKS, PROFILE } = await import(ssrEntryUrl);
 
-  // 1. Prerender Home (/)
   const homeAppHtml = render("/");
   const homeHtml = injectAppHtml(template, homeAppHtml);
   fs.writeFileSync(templatePath, homeHtml, "utf-8");
   console.log("Prerendered / -> dist/index.html");
 
-  // 2. Prerender each case study (/case/:slug)
   const caseDir = path.join(distDir, "case");
   fs.mkdirSync(caseDir, { recursive: true });
 
@@ -160,7 +157,23 @@ async function run() {
     console.log(`Prerendered ${route} -> dist/case/${work.slug}.html`);
   }
 
-  // Clean up temporary SSR bundle directory
+  let notFoundHtml = template;
+  const notFoundTitle = `Página não encontrada (404) | ${PROFILE.name}`;
+  const notFoundDesc =
+    "A página solicitada não foi encontrada no portfólio de Vinícius Azeredo.";
+  notFoundHtml = notFoundHtml.replace(
+    /<title>[\s\S]*?<\/title>/i,
+    `<title>${escapeHtmlAttr(notFoundTitle)}</title>`
+  );
+  notFoundHtml = replaceMeta(notFoundHtml, "name", "description", notFoundDesc);
+  notFoundHtml = replaceMeta(notFoundHtml, "property", "og:title", notFoundTitle);
+  notFoundHtml = replaceMeta(notFoundHtml, "property", "og:description", notFoundDesc);
+  notFoundHtml = replaceMeta(notFoundHtml, "name", "twitter:title", notFoundTitle);
+  notFoundHtml = replaceMeta(notFoundHtml, "name", "twitter:description", notFoundDesc);
+  notFoundHtml = injectAppHtml(notFoundHtml, render("/404"));
+  fs.writeFileSync(path.join(distDir, "404.html"), notFoundHtml, "utf-8");
+  console.log("Prerendered /404 -> dist/404.html");
+
   fs.rmSync(ssrDir, { recursive: true, force: true });
   console.log("Cleaned up dist-ssr/");
 }

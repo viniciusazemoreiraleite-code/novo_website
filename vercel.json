@@ -11,12 +11,11 @@
       "source": "/home",
       "destination": "/",
       "statusCode": 301
-    }
-  ],
-  "rewrites": [
+    },
     {
-      "source": "/((?!assets/|images/|robots\\.txt|sitemap\\.xml|llms\\.txt|og-hero\\.webp|case/(?:hipromed|metropax|zestly|henriettas)$).*)",
-      "destination": "/index.html"
+      "source": "/portfolio",
+      "destination": "/",
+      "statusCode": 301
     }
   ],
   "headers": [

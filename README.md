@@ -1,99 +1,74 @@
-# Vinícius Azeredo — Portfólio (UX/UI & Web Designer)
+# Vinícius Azeredo: Portfólio (Product Designer, E-Commerce e CRO)
 
-Portfólio pessoal de **Vinícius Azeredo**, UX/UI & Web Designer com mais de 5 anos de experiência em projetos reais escaláveis e de alta conversão.
+Portfólio pessoal de Vinícius Azeredo. Designer há 5+ anos, com os últimos 3 focados em produtos digitais, e-commerce e CRO.
 
 **Site publicado:** [viniciusazeredo.vercel.app](https://viniciusazeredo.vercel.app/)
 
----
-
 ## Stack Tecnológica
 
-- **Framework & Build:** React 19 + Vite 6 + TypeScript
+- **Framework e Build:** React 19 + Vite 6 + TypeScript
 - **Estilização:** Tailwind CSS (`tailwindcss-animate`)
-- **Animações & Motion:** GSAP (`ScrollTrigger`) + Framer Motion
-- **Mídia:** `hls.js` para streaming de vídeo de fundo em HLS
-- **Roteamento:** React Router DOM
+- **Roteamento e SSR/Prerender:** React Router DOM 7 (`BrowserRouter` no cliente, `StaticRouter` + `renderToString` no build)
 - **Ícones:** Lucide React
-- **Deploy:** Vercel
+- **Deploy:** Vercel (arquivos estáticos prerenderizados com `cleanUrls: true`)
 
----
+## Estrutura do Site
 
-## Estrutura & Funcionalidades
+- **Home (`/`):**
+  - **Hero:** retrato, posicionamento, disponibilidade (remoto no Brasil e híbrido/presencial em BH), CTAs principais e 3 indicadores de impacto (`3 anos`, `-40% espera`, `+45% leads`).
+  - **Estudos de caso:** Hipromed Produtos Médicos e LP Planos Metropax, seguidos pelos projetos complementares Zestly e Henrietta's Cafe.
+  - **Sobre mim:** narrativa da transição de Design Gráfico para UX/UI e Product Design.
+  - **Experiência e ferramentas:** histórico profissional em ordem cronológica reversa (com destaque e link direto para os cases de Produto e CRO), formação acadêmica, cursos e ferramentas agrupadas por disciplina (Produto e CRO, Pesquisa e Dados, Design e Sistemas, Front-end e Publicação, IA no Fluxo de Trabalho).
+  - **Rodapé e contato:** e-mail direto, LinkedIn, Behance e currículo em PDF.
+- **Estudos de caso (`/case/:slug`):** páginas individuais prerenderizadas para `hipromed`, `metropax`, `zestly` e `henriettas` com métricas contextualizadas (período, base e escopo), processo por etapas, paleta de cores copiável, tipografia, galeria, visualizador expansível de página completa, aprendizados e CTA de contato.
+- **Página 404 (`/404` e `dist/404.html`):** página dedicada para rotas inexistentes com retorno para a Home e atalhos para os estudos de caso principais.
 
-- **Loading Screen:** Contador animado (`000 → 100`), palavras rotativas e barra de progresso em gradiente.
-- **Hero & Navegação Flutuante:** Navbar em pílula com monograma `VA`, vídeo de fundo em HLS, entrada coreografada com GSAP, especialidades rotativas e retrato circular com anel externo e *pulse* inicial.
-- **Projetos em Destaque (Bento Grid 7/5/5/7):**
-  - **Hipromed Produtos Médicos:** E-commerce B2C em WordPress, métricas reais de CRO/automação e visualizador recolhível/expansível da home completa.
-  - **Henrietta's Cafe:** Presença digital responsiva em HTML, SCSS e Vibe Coding com link ao vivo.
-  - **SevenX Gaming:** Separação interativa entre **Bullsbet (+36%)** e **Jogão (+68%)**, com **carrosséis panorâmicos contínuos** (`Bullspot`, `Nova Loja`, `Uma ficha por dia`), posts, banners e pop-ups.
-  - **Zestly:** Landing page B2B em Framer para inteligência de dados no varejo sazonal.
-- **Outros Cases (Behance):** Acesso direto aos projetos **Metropet** e **Planos Metropax**.
-- **Experiências & Ferramentas:** Trajetória profissional, graduação, cursos, áreas de atuação, stack de ferramentas e download do currículo em PDF.
-- **Laboratório Visual:** Galeria *parallax* em 2 colunas com centro fixado via GSAP `ScrollTrigger` e *Lightbox* adaptativo (exibe imagens horizontais e verticais sem cortes).
-- **Métricas & Rodapé:** Vídeo HLS invertido, marquee infinito com GSAP, CTA direto por e-mail, links sociais e indicador de disponibilidade.
+## SEO, GEO e Performance
 
----
-
-## SEO & Publicação
-
-- `public/robots.txt` liberando buscadores e robôs de IA (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, etc.).
-- `public/sitemap.xml` apontando para a URL canônica.
-- `vercel.json` configurado com `trailingSlash: false`, redirects permanentes `301` (`/index.html` e `/home` → `/`) e cabeçalho `X-Robots-Tag: index, follow`.
-- `index.html` com `meta description`, `canonical`, dados estruturados `JSON-LD`, Open Graph (`public/og-hero.png` em `1200×630`) e conteúdo semântico pré-renderizado dentro de `#root`.
-
----
+- **Prerender estático (texto no HTML via SSR):** `scripts/prerender.mjs` gera HTML completo dentro de `#root` para `/`, `/case/hipromed`, `/case/metropax`, `/case/zestly`, `/case/henriettas` e `/404`, garantindo leitura integral por Googlebot e crawlers de IA sem depender de JavaScript.
+- **Metadados e Open Graph por rota:** `title`, `meta description`, `canonical`, `og:*` e `twitter:*` exclusivos para Home e para cada estudo de caso.
+- **Dados estruturados (Schema JSON-LD):** `Person`, `ProfilePage`, `WebSite` e `ItemList` na Home; `Person`, `Article` e `BreadcrumbList` em cada estudo de caso.
+- **Indexação e GEO:** `public/robots.txt` liberando buscadores e agentes de IA (`GPTBot`, `ChatGPT-User`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`, `CCBot`), `public/sitemap.xml` com todas as 5 URLs canônicas, `public/llms.txt` em texto puro (`Content-Type: text/plain; charset=utf-8`), e zero diretivas `noindex`.
+- **Canonical e Redirects 301:** configurados em `vercel.json` (`trailingSlash: false`, `cleanUrls: true`, redirects `301` de `/index.html`, `/home` e `/portfolio` para `/`).
+- **Mídia e acessibilidade:** todas as imagens exibidas em `.webp` com atributo `alt` descritivo, HTML semântico (`header`, `nav`, `main`, `section`, `article`, `figure`, `figcaption`, `footer`), foco visível para teclado, `prefers-reduced-motion` respeitado e layout protegido contra scroll horizontal no mobile.
 
 ## Estrutura de Pastas
 
 ```text
 ├── public/
-│   ├── images/              # Imagens WebP dos cases, carrosséis e currículo PDF
-│   ├── og-hero.png          # Imagem Open Graph (1200×630)
+│   ├── images/              # Imagens WebP dos projetos e currículo em PDF
+│   ├── llms.txt             # Resumo estruturado para IAs (GEO)
+│   ├── og-hero.webp         # Imagem Open Graph (1200x630)
 │   ├── robots.txt
 │   └── sitemap.xml
+├── scripts/
+│   └── prerender.mjs        # Geração de HTML estático, metas e JSON-LD por rota
 ├── src/
-│   ├── components/          # Seções, modais, carrossel contínuo e vídeo HLS
-│   ├── data/content.ts      # Dados centralizados de perfil, cases, experiências e galeria
-│   ├── pages/Index.tsx      # Página principal
+│   ├── components/          # Navbar, Hero, SelectedWorks, About, ExperienceAndTools, ExpandableFullPage, ContactFooter
+│   ├── data/content.ts      # Conteúdo centralizado de perfil, cases, experiências e ferramentas
+│   ├── hooks/useFocusTrap.ts
+│   ├── pages/               # Index.tsx, CaseStudy.tsx, NotFound.tsx
 │   ├── App.tsx
-│   ├── index.css            # Tokens HSL, fontes e animações customizadas
-│   └── main.tsx
+│   ├── entry-server.tsx     # Entrada SSR para prerender
+│   ├── index.css            # Tokens CSS, curvas de transição e acessibilidade
+│   └── main.tsx             # Hidratação (hydrateRoot) e renderização cliente
 ├── index.html
 ├── tailwind.config.ts
 ├── vercel.json
 └── vite.config.ts
 ```
 
----
-
 ## Como Rodar Localmente
 
 ```bash
-# Instalar dependências
 npm install
-
-# Iniciar servidor de desenvolvimento (http://localhost:5173)
 npm run dev
-
-# Gerar build de produção (dist/)
 npm run build
-
-# Pré-visualizar build de produção
 npm run preview
 ```
 
-### Deploy na Vercel (CLI)
-
-```bash
-npx vercel login
-npx vercel link
-npx vercel --prod
-```
-
----
-
 ## Contato
 
-- **E-mail:** [viniciusazemoreiraleite@gmail.com](mailto:viniciusazemoreiraleite@gmail.com)
+- **E-mail:** [viniciusazeredomleite@hotmail.com](mailto:viniciusazeredomleite@hotmail.com)
 - **LinkedIn:** [linkedin.com/in/viniazere](https://www.linkedin.com/in/viniazere/)
 - **Behance:** [behance.net/vinciuazeredo](https://www.behance.net/vinciuazeredo)

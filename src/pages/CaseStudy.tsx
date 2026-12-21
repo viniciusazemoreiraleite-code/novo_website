@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy } from "lucide-react";
 import { getWorkBySlug, PROFILE } from "@/data/content";
 import { Navbar } from "@/components/Navbar";
 import { ContactFooter } from "@/components/ContactFooter";
 import { ExpandableFullPage } from "@/components/ExpandableFullPage";
+import NotFound from "@/pages/NotFound";
 
 export function CaseStudy() {
   const { slug } = useParams<{ slug: string }>();
@@ -37,7 +38,7 @@ export function CaseStudy() {
   }, [work]);
 
   if (!work) {
-    return <Navigate to="/" replace />;
+    return <NotFound />;
   }
 
   const nextWork = work.nextSlug ? getWorkBySlug(work.nextSlug) : undefined;
