@@ -10,6 +10,9 @@ const config: Config = {
         body: ["var(--font-body)"],
         display: ["var(--font-display)"],
       },
+      transitionTimingFunction: {
+        "out-ui": "cubic-bezier(0.23, 1, 0.32, 1)",
+      },
       colors: {
         bg: "hsl(var(--bg))",
         surface: "hsl(var(--surface))",

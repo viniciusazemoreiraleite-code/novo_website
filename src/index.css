@@ -8,9 +8,11 @@
   --bg: 0 0% 4%;
   --surface: 0 0% 8%;
   --text: 0 0% 96%;
-  --muted: 0 0% 66%;
-  --stroke: 0 0% 15%;
+  --muted: 0 0% 72%;
+  --stroke: 0 0% 17%;
   --accent: 0 0% 96%;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 html {
@@ -54,46 +56,44 @@ body {
   border-radius: 9999px;
   font-size: 0.875rem;
   font-weight: 600;
-  transition: top 0.2s ease;
+  transition: top 180ms var(--ease-out);
 }
 
 .skip-link:focus {
   top: 16px;
 }
 
-.accent-gradient {
-  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+.ui-press {
+  transition: transform 160ms var(--ease-out), border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }
 
-.accent-gradient-reverse {
-  background: linear-gradient(270deg, #89AACC 0%, #4E85BF 100%);
+.ui-press:active {
+  transform: scale(0.97);
 }
 
-.accent-gradient-animated {
-  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 50%, #89AACC 100%);
-  background-size: 200% 200%;
-  animation: gradient-shift 6s ease infinite;
+.hover-img-scale {
+  transition: transform 220ms var(--ease-out);
 }
 
-.hero-ambient-glow {
-  background: radial-gradient(
-    ellipse 70% 55% at 50% 0%,
-    rgba(137, 170, 204, 0.14) 0%,
-    rgba(78, 133, 191, 0.05) 45%,
-    transparent 75%
-  );
-}
-
-@keyframes gradient-shift {
-  0% {
-    background-position: 0% 50%;
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .hover-img-scale {
+    transform: scale(1.025);
   }
-  50% {
-    background-position: 100% 50%;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
   }
-  100% {
-    background-position: 0% 50%;
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
+}
+
+.modal-enter {
+  animation: modalEnter 220ms var(--ease-out) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -101,15 +101,19 @@ body {
     scroll-behavior: auto;
   }
 
-  .accent-gradient-animated {
-    animation: none !important;
+  .ui-press:active,
+  .group:hover .hover-img-scale {
+    transform: none;
+  }
+
+  .modal-enter {
+    animation: none;
   }
 
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    transition-property: opacity, color, background-color, border-color !important;
+    transition-duration: 120ms !important;
   }
 }

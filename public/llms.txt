@@ -1,0 +1,36 @@
+# Vinícius Azeredo: Product Designer (E-Commerce e CRO)
+
+> Designer há 5+ anos, com os últimos 3 dedicados a produtos digitais de alta conversão, e-commerce e CRO. Uno repertório visual de design gráfico a pesquisa, prototipagem no Figma, análise comportamental (Clarity e Hotjar) e entrega em produção, do discovery ao deploy. Disponível para vagas remotas no Brasil e híbridas ou presenciais em Belo Horizonte/MG.
+
+## Perfil e contato
+- Nome: Vinícius Azeredo
+- Posicionamento: Product Designer, E-commerce e CRO
+- Experiência: 5+ anos em design (últimos 3 focados em produto digital, e-commerce e CRO)
+- Localização e modalidade: Belo Horizonte/MG, disponível para vagas remotas no Brasil e híbridas ou presenciais em BH
+- Site: https://viniciusazeredo.vercel.app/
+- E-mail: viniciusazeredomleite@hotmail.com
+- LinkedIn: https://www.linkedin.com/in/viniazere/
+- Behance: https://www.behance.net/vinciuazeredo
+- Currículo (PDF): https://viniciusazeredo.vercel.app/images/Curriculo_Vinicius_Azeredo_Product.pdf
+
+## Estudos de caso principais
+- [Hipromed: do B2B fechado ao e-commerce B2C](https://viniciusazeredo.vercel.app/case/hipromed): Estruturação do primeiro e-commerce B2C da Hipromed Produtos Médicos (Fev 2025 a Nov 2025). Benchmark competitivo, prototipagem no Figma, diagnóstico com mapas de calor e gravações no Microsoft Clarity e automação de triagem no WhatsApp. Resultados: 100% triagem inicial automatizada, -40% tempo de espera (base de 1h a 3h manuais) e -15% desistências nos primeiros 30 a 45 dias; +30% buscas por produtos filtrados nos primeiros 30 dias.
+- [LP Planos Metropax: landing page de conversão para tráfego pago](https://viniciusazeredo.vercel.app/case/metropax): Criação do zero da landing page de planos para Google e Meta Ads na Metropax / Grupo Cortel (2024), com proposta de valor direta, prova social real, comparativo de 6 planos e pré-seleção integrada ao inside sales. Resultados nas 4 semanas seguintes ao lançamento: +45% na geração de leads em relação à base do período anterior, quando a LP ainda não existia (métrica principal), e +70% no pico diário de captação.
+
+## Outros projetos web
+- [Zestly: landing page B2B para inteligência de dados no varejo](https://viniciusazeredo.vercel.app/case/zestly): Estrutura de conversão, Design System e publicação responsiva em Framer voltada para agendamento de demonstrações. Site ao vivo: https://zestlylp.framer.website/
+- [Henrietta's Cafe: presença digital local e pedidos online](https://viniciusazeredo.vercel.app/case/henriettas): Web design e implementação front-end responsiva em HTML e SCSS para cafeteria em South New Jersey, integrando marca, cardápio e fluxo de pedidos online. Site ao vivo: https://henrietta-s.vercel.app/
+
+## Experiência profissional (ordem cronológica reversa)
+- SevenX Gaming: Designer Gráfico (Abr 2026 a Nov 2026). Criação de peças para redes sociais e banners para o site, mantendo consistência visual da marca em ritmo alto de entrega. Também reportava erros e pontos de fricção do site, contribuindo para melhorias de experiência do usuário junto ao time.
+- Hipromed Produtos Médicos: Analista de E-Commerce (UX/UI) (Fev 2025 a Nov 2025). Estruturação do e-commerce B2C ponta a ponta: discovery, benchmark, arquitetura da informação, design system, CRO com Microsoft Clarity e automação de triagem (-40% tempo de espera e -15% desistências nos primeiros 30 a 45 dias; +30% buscas filtradas em 30 dias).
+- Metropax (Grupo Cortel): Analista de Design (Landing Pages e Conversão) (Nov 2022 a Nov 2024). UX/UI e CRO de aquisição para campanhas pagas (Google e Meta Ads), criando do zero a LP de planos integrada ao funil de inside sales (+45% na geração de leads nas 4 semanas pós-lançamento frente à base do período anterior, quando a LP ainda não existia).
+- Super Compra do Dia: Designer Gráfico (Abr 2021 a Mar 2022). Base visual para varejo e canais digitais.
+
+## Formação e ferramentas
+- Graduação: Design Gráfico, Centro Universitário UNA (Dez 2021).
+- Produto e CRO: CRO, Arquitetura da Informação, Testes A/B, Funil de Conversão, RD Station.
+- Pesquisa e Dados: Microsoft Clarity, Hotjar, Google Analytics, Benchmark Competitivo.
+- Design e Sistemas: Figma, Design System, Prototipação, Wireframe, Adobe Photoshop, Adobe Illustrator.
+- Front-end e Publicação: HTML5 e CSS3/SCSS, WordPress e Elementor, Framer.
+- IA no Fluxo de Trabalho: Claude, Gemini/Antigravity, ChatGPT, Muse, Magnific (Freepik), Integrações via MCP.

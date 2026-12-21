@@ -3,10 +3,11 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { PROFILE } from "@/data/content";
 
-type NavKey = "Cases" | "Experiência" | "Contato";
+type NavKey = "Cases" | "Sobre" | "Experiência" | "Contato";
 
 const NAV_ITEMS: { label: NavKey; targetId: string }[] = [
   { label: "Cases", targetId: "work" },
+  { label: "Sobre", targetId: "sobre" },
   { label: "Experiência", targetId: "experiencia" },
   { label: "Contato", targetId: "contact" },
 ];
@@ -100,7 +101,7 @@ export function Navbar() {
             href={PROFILE.resumePdf}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-1 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-stroke bg-surface px-4 py-2 text-sm font-medium text-text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            className="ui-press ml-1 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-stroke bg-surface px-4 py-2 text-sm font-medium text-text-primary hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
             <span>Baixar CV</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

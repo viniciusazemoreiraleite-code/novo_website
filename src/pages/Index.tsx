@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { SelectedWorks } from "@/components/SelectedWorks";
+import { About } from "@/components/About";
 import { ExperienceAndTools } from "@/components/ExperienceAndTools";
 import { ContactFooter } from "@/components/ContactFooter";
 
@@ -12,7 +13,7 @@ export function Index() {
   useEffect(() => {
     const title = "Vinícius Azeredo | Product Designer · E-Commerce & CRO";
     const description =
-      "Product Designer com 3+ anos de experiência focado em e-commerce, CRO e produtos digitais de alta conversão.";
+      "Designer há 5+ anos, com os últimos 3 dedicados a Product Design, e-commerce e CRO. Estudos de caso com métricas reais: Hipromed e Metropax.";
     const url = "https://viniciusazeredo.vercel.app/";
     const image = "https://viniciusazeredo.vercel.app/og-hero.webp";
 
@@ -54,6 +55,7 @@ export function Index() {
       <main id="main-content" className="w-full overflow-x-clip">
         <Hero />
         <SelectedWorks />
+        <About />
         <ExperienceAndTools />
       </main>
 

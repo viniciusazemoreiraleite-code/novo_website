@@ -25,6 +25,11 @@ export function ExpandableFullPage({
   const [zoomed, setZoomed] = useState(false);
   const zoomDialogRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    setExpanded(false);
+    setZoomed(false);
+  }, [src]);
+
   useFocusTrap(zoomDialogRef, zoomed);
 
   useEffect(() => {
@@ -48,10 +53,7 @@ export function ExpandableFullPage({
     <div className="rounded-2xl border border-stroke bg-surface p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9BC0E6]">
-            Visão completa da interface
-          </p>
-          <h3 className="mt-1 font-display text-xl sm:text-2xl font-bold text-text-primary">
+          <h3 className="font-display text-xl sm:text-2xl font-bold text-text-primary">
             {label}
           </h3>
         </div>
@@ -60,7 +62,7 @@ export function ExpandableFullPage({
           type="button"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-stroke bg-bg px-4 py-2.5 text-xs sm:text-sm font-medium text-text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+          className="ui-press inline-flex min-h-[44px] items-center gap-2 rounded-full border border-stroke bg-bg px-4 py-2.5 text-xs sm:text-sm font-medium text-text-primary hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
         >
           <span>{expanded ? collapseButtonLabel : expandButtonLabel}</span>
           {expanded ? (
@@ -74,7 +76,7 @@ export function ExpandableFullPage({
       <div className="relative mt-5 overflow-hidden rounded-xl border border-stroke bg-bg">
         <div
           style={{ maxHeight: expanded ? "5200px" : "300px" }}
-          className="overflow-hidden transition-[max-height] duration-700 ease-out"
+          className="overflow-hidden transition-[max-height] duration-300 ease-out-ui"
         >
           {expanded ? (
             <button
@@ -112,7 +114,7 @@ export function ExpandableFullPage({
               type="button"
               onClick={() => setExpanded(true)}
               aria-expanded={false}
-              className="inline-flex min-h-[44px] max-w-full items-center justify-center gap-2 rounded-full border border-[#3A5572] bg-surface px-5 py-2.5 text-center text-xs sm:text-sm font-semibold text-text-primary shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              className="ui-press inline-flex min-h-[44px] max-w-full items-center justify-center gap-2 rounded-full border border-[#3A5572] bg-surface px-5 py-2.5 text-center text-xs sm:text-sm font-semibold text-text-primary hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
             >
               <span>{overlayButtonLabel}</span>
               <ChevronDown className="h-4 w-4 shrink-0 text-[#9BC0E6]" aria-hidden="true" />
@@ -159,14 +161,14 @@ export function ExpandableFullPage({
             type="button"
             onClick={() => setZoomed(false)}
             aria-label="Fechar visualização em tela cheia"
-            className="fixed top-5 right-5 z-[70] flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-surface text-text-primary transition hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+            className="ui-press fixed top-5 right-5 z-[70] flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-surface text-text-primary hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
           <img
             src={src}
             alt={alt}
-            className="w-full max-w-5xl rounded-2xl border border-stroke shadow-2xl"
+            className="modal-enter w-full max-w-5xl rounded-2xl border border-stroke shadow-2xl"
           />
         </div>
       )}

@@ -1,4 +1,5 @@
 {
+  "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
     {
@@ -14,11 +15,20 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|images/|robots\\.txt|sitemap\\.xml|og-hero\\.webp).*)",
+      "source": "/((?!assets/|images/|robots\\.txt|sitemap\\.xml|llms\\.txt|og-hero\\.webp|case/(?:hipromed|metropax|zestly|henriettas)$).*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [

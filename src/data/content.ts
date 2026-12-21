@@ -3,6 +3,7 @@ export type WorkArea = "product-design" | "web-complementar";
 export interface WorkMetric {
   value: string;
   label: string;
+  context?: string;
 }
 
 export interface CaseSection {
@@ -51,6 +52,7 @@ export interface WorkItem {
   gallery: CaseImageItem[];
   shortSummary: string;
   lead: string;
+  measurementNote?: string;
   sections: CaseSection[];
   learnings?: CaseLearning[];
   metrics: WorkMetric[];
@@ -65,33 +67,49 @@ export interface ExperienceItem {
   role: string;
   company: string;
   description: string;
+  highlight?: boolean;
+  caseSlug?: string;
+}
+
+export interface ToolGroup {
+  category: string;
+  context: string;
+  items: string[];
 }
 
 export const PROFILE = {
   name: "Vinícius Azeredo",
   initials: "VA",
-  role: "Product Designer",
-  yearsExperience: "3+ anos",
-  city: "Belo Horizonte, Brasil",
-  availability: "Disponível para novos projetos",
+  role: "Product Designer, E-commerce e CRO",
+  yearsExperience: "3 anos",
+  totalDesignExperience: "5+ anos",
+  city: "Belo Horizonte/MG",
+  workMode: "Remoto no Brasil ou híbrido/presencial em BH",
+  availability: "Disponível para vagas remotas no Brasil e híbridas ou presenciais em Belo Horizonte/MG",
   email: "viniciusazeredomleite@hotmail.com",
   linkedin: "https://www.linkedin.com/in/viniazere/",
   behance: "https://www.behance.net/vinciuazeredo",
   resumePdf: "/images/Curriculo_Vinicius_Azeredo_Product.pdf",
 };
 
+export const ABOUT_PARAGRAPHS = [
+  "Sou designer há mais de 5 anos, formado em Design Gráfico pela UNA. Comecei em design gráfico e comunicação visual e, nos últimos 3 anos, direcionei minha atuação para UX/UI e Product Design, com foco em e-commerce e CRO.",
+  "Na Metropax, criei do zero uma landing page de planos focada em conversão para tráfego pago, com +45% na geração de leads nas 4 semanas seguintes ao lançamento, em relação à base do período anterior, quando a LP ainda não existia. Na Hipromed, estruturei um e-commerce B2C a partir de uma operação dependente de WhatsApp, reduzindo o tempo de espera em 40% e as desistências em 15%.",
+  "No dia a dia, combino repertório visual, pensamento de conversão e leitura de dados comportamentais: pesquisa competitiva, arquitetura da informação, prototipagem no Figma e análise de Clarity, Hotjar e Analytics. Também uso IA generativa no fluxo de design e atuo com front-end (HTML e CSS) quando a entrega pede.",
+];
+
 export const HERO_STATS = [
   {
-    value: "3+ anos",
-    label: "Em Product Design, UX/UI e projetos de e-commerce B2B e B2C.",
+    value: "3 anos",
+    label: "Em produto digital, e-commerce e CRO (dentro de 5+ anos em design).",
   },
   {
     value: "-40% espera",
-    label: "Triagem 100% automatizada e +30% buscas filtradas na Hipromed.",
+    label: "Tempo de espera no atendimento da Hipromed nos primeiros 30 a 45 dias.",
   },
   {
     value: "+45% leads",
-    label: "Captação qualificada via tráfego pago (+70% no pico diário) na Metropax.",
+    label: "Na Metropax nas 4 semanas pós-lançamento frente à base anterior (sem LP).",
   },
 ];
 
@@ -102,20 +120,20 @@ export const SELECTED_WORKS: WorkItem[] = [
     area: "product-design",
     featured: true,
     title: "Hipromed Produtos Médicos",
-    headline: "Hipromed: do B2B fechado ao e-commerce B2C escalável",
-    category: "E-Commerce · Saúde · UX/UI",
+    headline: "Hipromed: do B2B fechado ao e-commerce B2C",
+    category: "E-Commerce, Saúde e UX/UI",
     period: "Fev 2025 - Nov 2025",
-    role: "Analista de E-Commerce (foco em UX/UI)",
+    role: "Analista de E-Commerce (UX/UI)",
     stakeholders: "Comercial e Diretoria",
     client: "Hipromed Produtos Médicos",
     image: "/images/mockup hipromed.webp",
-    imageAlt: "Mockup do e-commerce da Hipromed Produtos Médicos exibido em notebook",
+    imageAlt: "Mockup em notebook exibindo o e-commerce B2C da Hipromed Produtos Médicos",
     fullHomeImage: "/images/hipromed.com.br_ 1.webp",
     fullHomeAlt: "Visualização completa da página inicial do e-commerce Hipromed",
     fullPageLabel: "Home completa do e-commerce Hipromed",
     fullPageExpandLabel: "Expandir home completa",
     fullPageCollapseLabel: "Recolher home completa",
-    fullPageOverlayLabel: "Clique para expandir a home completa",
+    fullPageOverlayLabel: "Expandir home completa",
     fullPageFooterCollapseLabel: "Recolher home",
     gallery: [
       {
@@ -123,57 +141,59 @@ export const SELECTED_WORKS: WorkItem[] = [
         alt: "Recorte da página inicial da Hipromed com destaque para categorias e vitrine de produtos",
         title: "Home e vitrine",
         caption:
-          "Após os mapas de calor do Clarity, a vitrine de produtos e os banners com filtros pré-definidos ganharam prioridade na página inicial.",
+          "Após os mapas de calor do Clarity, a vitrine de produtos e os banners com filtros prontos subiram para o topo da página inicial.",
       },
       {
         src: "/images/hipromedloja.webp",
         alt: "Página de loja e catálogo filtrado da Hipromed com produtos médicos",
         title: "Catálogo e filtros",
         caption:
-          "Estrutura de catálogo organizada por categoria e busca filtrada para atender clínicas menores, estudantes e clientes finais.",
+          "Catálogo organizado por categoria e busca filtrada para atender clínicas menores, estudantes e pessoas físicas.",
       },
     ],
     shortSummary:
-      "A Hipromed dependia 100% de consultores via WhatsApp (tempo médio de resposta de 1h a 3h). Estruturei o novo e-commerce de ponta a ponta, da pesquisa competitiva e prototipagem no Figma ao diagnóstico com Microsoft Clarity e automação de triagem.",
+      "A Hipromed dependia 100% de consultores via WhatsApp, com espera média de 1h a 3h. Estruturei o e-commerce B2C do zero, da pesquisa competitiva e prototipagem no Figma ao diagnóstico no Microsoft Clarity e automação de triagem.",
     lead:
-      "Como estruturei o primeiro canal de e-commerce B2C de uma distribuidora médica do zero, combinando benchmark, testes de usabilidade no Microsoft Clarity e automação de atendimento para reduzir em 40% o tempo de espera.",
+      "Como estruturei o primeiro canal de e-commerce B2C de uma distribuidora médica, combinando benchmark, leitura de sessões no Microsoft Clarity e automação de atendimento para reduzir em 40% o tempo de espera.",
+    measurementNote:
+      "Medição: indicadores de atendimento (triagem, espera e desistências) acompanhados nos primeiros 30 a 45 dias após a ativação do chatbot; indicadores de navegação e busca medidos nos primeiros 30 dias via Microsoft Clarity, antes da minha saída da empresa. Não incluí link ao vivo porque o cliente alterou o layout depois.",
     sections: [
       {
         number: "01",
         title: "Problema e contexto de negócio",
         paragraphs: [
-          "A Hipromed atendia quase exclusivamente o mercado B2B por meio de uma plataforma fechada de orçamentos, trabalhando com grandes instituições como Unimed, Ciências Médicas e Felício Rocho.",
-          "A diretoria decidiu expandir a operação para pequenas clínicas, estudantes e pessoas físicas (B2C). Para viabilizar essa entrada sem travar a operação B2B, o caminho escolhido foi construir um e-commerce próprio onde qualquer cliente pudesse encontrar e comprar os produtos diretamente.",
+          "A Hipromed atendia quase exclusivamente o mercado B2B por meio de uma plataforma fechada de orçamentos, trabalhando com instituições como Unimed, Ciências Médicas e Felício Rocho.",
+          "A diretoria decidiu abrir a operação para pequenas clínicas, estudantes e pessoas físicas (B2C). Para entrar nesse mercado sem travar o time B2B, o caminho escolhido foi construir um e-commerce próprio onde qualquer cliente pudesse buscar e comprar os produtos diretamente.",
         ],
       },
       {
         number: "02",
-        title: "Pesquisa e diagnóstico com dados",
+        title: "Pesquisa e benchmark",
         paragraphs: [
           "Antes de desenhar telas, conduzi um benchmark competitivo analisando concorrentes da área da saúde como Dormed e Magazine Médica, além de referências de e-commerce fora do setor.",
-          "O foco foi mapear padrões de taxonomia de catálogo, sinais de confiança médica e funcionalidades que realmente ajudavam na decisão de compra, evitando recursos que geravam atrito ou distração.",
+          "Mapeei padrões de organização de catálogo, sinais de confiança médica e recursos que realmente ajudavam na decisão de compra, cortando funções que só criavam atrito ou distração.",
         ],
       },
       {
         number: "03",
-        title: "Falta de visibilidade digital",
+        title: "Baixa visibilidade digital",
         paragraphs: [
-          "O primeiro gargalo identificado era anterior ao próprio site: apesar de atender grandes hospitais, a Hipromed tinha baixa presença digital e apenas uma página institucional simples com poucas visitas.",
-          "Atuamos em conjunto com uma agência de marketing para estruturar o posicionamento nas redes sociais e mostrar a operação real da empresa. Em paralelo, atualizei o Google Meu Negócio e organizei a coleta de provas sociais para construir credibilidade antes da primeira compra online.",
+          "O primeiro gargalo vinha antes do próprio site: mesmo atendendo grandes hospitais, a Hipromed tinha pouca presença digital e apenas uma página institucional simples com baixo tráfego.",
+          "Trabalhamos junto a uma agência de marketing para organizar o posicionamento nas redes sociais e mostrar a operação real da empresa. Em paralelo, atualizei o Google Meu Negócio e organizei a coleta de avaliações para gerar confiança antes da primeira compra online.",
         ],
       },
       {
         number: "04",
-        title: "Arquitetura da informação, wireframe e prototipação",
+        title: "Arquitetura da informação, wireframe e protótipo",
         paragraphs: [
-          "Com o posicionamento alinhado e o benchmark concluído, defini as prioridades de navegação e criei os wireframes do e-commerce, validando cada etapa semanalmente com a diretoria e o time comercial.",
-          "Com a arquitetura aprovada, desenvolvi o protótipo em alta fidelidade no Figma usando uma paleta limpa ligada à saúde e uma combinação tipográfica legível para leitura rápida de especificações técnicas.",
+          "Com o posicionamento alinhado e o benchmark fechado, defini as prioridades de navegação e montei os wireframes do e-commerce, validando cada etapa semanalmente com a diretoria e o comercial.",
+          "Depois da aprovação, desenvolvi o protótipo em alta fidelidade no Figma com uma paleta limpa ligada à área da saúde e tipografia legível para consulta rápida de especificações técnicas.",
         ],
         colorPalette: [
           {
             hex: "#FFFFFF",
             name: "Branco Puro",
-            usage: "Base limpa para leitura técnica e destaque de produtos",
+            usage: "Base limpa para leitura técnica e destaque dos produtos",
             darkText: true,
           },
           {
@@ -202,60 +222,76 @@ export const SELECTED_WORKS: WorkItem[] = [
       },
       {
         number: "05",
-        title: "Jornada do usuário, testes de usabilidade e vitrine",
+        title: "Leitura de dados no Clarity e ajustes na vitrine",
         paragraphs: [
-          "A pedido inicial da diretoria, o bloco 'Sobre a empresa' entrou logo na segunda dobra da Home. Ao acompanhar mapas de calor no Microsoft Clarity, ficou claro que os visitantes rolavam direto por essa seção sem parar, buscando os produtos.",
-          "Com esses dados em mãos, movemos o bloco institucional para próximo ao rodapé e subimos a vitrine para a segunda e terceira dobras. O tempo de permanência nessas faixas cresceu imediatamente.",
-          "Nas gravações de sessão do Clarity, notei outro padrão: muitos usuários entravam no checkout e abandonavam antes de pagar. Eles só abriam o checkout para descobrir o valor do frete e as opções de parcelamento. Levei o simulador de frete por CEP e o parcelamento direto para a página do produto.",
-          "Por fim, ao observar quais categorias concentravam mais busca, substituí parte dos blocos genéricos por banners já apontando para filtros pré-determinados, o que elevou em cerca de 30% os cliques e a procura por esses itens.",
+          "A pedido inicial da diretoria, o bloco 'Sobre a empresa' entrou na segunda dobra da Home. Nos mapas de calor do Microsoft Clarity, ficou evidente que os visitantes passavam direto por essa seção procurando os produtos.",
+          "Com os dados em mãos, movemos o bloco institucional para perto do rodapé e subimos a vitrine para a segunda e terceira dobras. O tempo de permanência nessas faixas cresceu logo após a mudança.",
+          "Nas gravações de sessão do Clarity, apareceu outro padrão: muitos usuários abriam o checkout e abandonavam antes de pagar. Eles só entravam ali para consultar frete e parcelamento. Levei o simulador de frete por CEP e as opções de parcelamento direto para a página do produto.",
+          "Por fim, ao ver quais categorias concentravam mais busca, troquei parte dos banners genéricos por atalhos com filtros já aplicados, o que aumentou em cerca de 30% os cliques e buscas por esses itens nos primeiros 30 dias.",
         ],
       },
       {
         number: "06",
         title: "Gargalo no atendimento",
         paragraphs: [
-          "Com o site no ar, o volume de mensagens para orçamento cresceu rápido. Como cada cotação dependia de um consultor abrir o WhatsApp manualmente, o tempo de espera chegava a variar entre 1h e 3h, causando perda de clientes.",
-          "Para resolver esse gargalo, propus e desenhei um fluxo de triagem inicial automatizada via chatbot. Ele passou a responder dúvidas recorrentes sobre produtos e encaminhar automaticamente os pedidos de orçamento para o consultor disponível.",
+          "Com o site no ar, o volume de mensagens para orçamento cresceu rápido. Como cada cotação dependia de um consultor responder manualmente no WhatsApp, a espera chegava a variar entre 1h e 3h, gerando desistências.",
+          "Para resolver esse ponto, desenhei um fluxo de triagem inicial automatizada via chatbot. Ele passou a responder dúvidas recorrentes sobre produtos e encaminhar os pedidos de orçamento para o consultor disponível.",
         ],
       },
       {
         number: "07",
         title: "Resultados medidos",
         paragraphs: [
-          "As melhorias na vitrine, na página de produto e na triagem de atendimento destravaram tanto a descoberta de itens quanto a velocidade comercial da operação.",
+          "Nos primeiros 30 dias do layout ajustado com o Clarity e nos primeiros 30 a 45 dias do fluxo de triagem automatizada, as mudanças melhoraram a busca por produtos e aceleraram o atendimento comercial.",
         ],
       },
     ],
     metrics: [
-      { value: "100%", label: "Triagem inicial automatizada" },
-      { value: "-40%", label: "Tempo de espera no atendimento" },
-      { value: "+30%", label: "Buscas por produtos filtrados" },
-      { value: "-15%", label: "Desistências em orçamentos e atendimento" },
+      {
+        value: "100%",
+        label: "Triagem inicial automatizada",
+        context: "Primeiros 30 a 45 dias, fluxo WhatsApp",
+      },
+      {
+        value: "-40%",
+        label: "Tempo de espera no atendimento",
+        context: "Base: 1h a 3h manuais (30 a 45 dias)",
+      },
+      {
+        value: "+30%",
+        label: "Buscas por produtos filtrados",
+        context: "Primeiros 30 dias, Microsoft Clarity",
+      },
+      {
+        value: "-15%",
+        label: "Desistências em orçamentos",
+        context: "Primeiros 30 a 45 dias, funil comercial",
+      },
     ],
     learnings: [
       {
-        title: "O mercado reage diferente do que os stakeholders imaginam",
+        title: "Usuários se comportam diferente da expectativa interna",
         description:
-          "Mesmo com microaprovações frequentes alinhadas ao que a diretoria considera melhor para o momento da empresa, os usuários navegam e decidem de outra forma. Acompanhar dados reais de uso mostrou rapidamente o que funcionava e o que precisava mudar.",
+          "Mesmo com validações frequentes com a diretoria, quem entra no site navega por outro caminho. Acompanhar mapas de calor e gravações mostrou rápido o que funcionava e o que precisava sair do caminho.",
       },
       {
-        title: "Olhar o projeto como um todo evita gargalos escondidos",
+        title: "Olhar a operação inteira revela gargalos fora da tela",
         description:
-          "Focar apenas nas telas pode esconder problemas em outros setores da operação. Construir o e-commerce resolveu a vitrine digital, mas o aumento de pedidos expôs um gargalo no atendimento que só ficou visível quando analisei o fluxo completo.",
+          "O e-commerce resolveu a vitrine digital, mas o aumento de pedidos expôs um gargalo no atendimento via WhatsApp que só ficou claro quando acompanhei o fluxo depois do clique.",
       },
       {
-        title: "Documentar antes de prototipar protege a escala",
+        title: "Documentar antes de prototipar evita retrabalho",
         description:
-          "Em um projeto pensado para crescer, documentar fluxos, regras e dependências antes de abrir o protótipo evita retrabalho pesado na implementação. Boa parte desses problemas pode ser resolvida ainda na etapa de wireframe.",
+          "Registrar fluxos, regras e dependências antes de partir para alta fidelidade economiza tempo na implementação. Boa parte dos ajustes aparece ainda no wireframe.",
       },
     ],
     deliverables: [
       "Figma",
       "Benchmark",
-      "Wireframe & Arquitetura",
+      "Wireframe e Arquitetura",
       "UX/UI Design",
       "WordPress",
-      "CRO & Catálogo",
+      "CRO e Catálogo",
       "Microsoft Clarity",
       "Chatbot de Triagem",
     ],
@@ -267,20 +303,20 @@ export const SELECTED_WORKS: WorkItem[] = [
     area: "product-design",
     featured: true,
     title: "LP Planos Metropax",
-    headline: "LP Planos Metropax: arquitetura de conversão para tráfego pago",
-    category: "Landing Page · UX/UI · Conversão",
+    headline: "LP Planos Metropax: landing page de conversão para tráfego pago",
+    category: "Landing Page, UX/UI e Conversão",
     period: "2024",
-    role: "Analista de Design (Landing Pages & Conversão)",
+    role: "Analista de Design (Landing Pages e Conversão)",
     stakeholders: "Growth Marketing, Vendas e Inside Sales",
     client: "Metropax (Grupo Cortel)",
     image: "/images/mockup_lp_metropax.webp",
-    imageAlt: "Mockup em notebook exibindo a primeira dobra da landing page Planos Metropax",
+    imageAlt: "Mockup em tela desktop exibindo a landing page Planos Metropax",
     fullHomeImage: "/images/metropax-lp-completa.webp",
     fullHomeAlt: "Landing page completa de planos de assistência funerária da Metropax",
     fullPageLabel: "Landing Page completa dos Planos Metropax",
     fullPageExpandLabel: "Expandir landing page completa",
     fullPageCollapseLabel: "Recolher landing page completa",
-    fullPageOverlayLabel: "Clique para expandir a landing page completa",
+    fullPageOverlayLabel: "Expandir landing page completa",
     fullPageFooterCollapseLabel: "Recolher landing page",
     gallery: [
       {
@@ -288,55 +324,94 @@ export const SELECTED_WORKS: WorkItem[] = [
         alt: "Bloco de depoimentos reais avaliados com 5 estrelas na landing page Metropax",
         title: "Prova social e confiança",
         caption:
-          "Depoimentos reais avaliados com 5 estrelas posicionados antes da tabela de planos para reduzir objeções em um serviço sensível.",
+          "Depoimentos reais com nota 5 posicionados antes da tabela de planos para reduzir objeções em um serviço sensível.",
       },
       {
         src: "/images/metropax-escolha-seu-plano.webp",
         alt: "Comparativo visual dos planos Valorize Light, Flex, Único, Premium, Maximus e MetroPet",
         title: "Comparativo de 6 planos",
         caption:
-          "Organização lado a lado dos planos Valorize Light, Flex, Único, Premium, Maximus e MetroPet com foco em escaneabilidade.",
+          "Organização lado a lado dos planos Valorize Light, Flex, Único, Premium, Maximus e MetroPet para facilitar a comparação.",
       },
     ],
     shortSummary:
-      "Leads de Google e Meta Ads chegavam frios ao time comercial. Redesenhei a landing page com proposta de valor direta, prova social real, comparativo claro de 6 planos e pré-qualificação integrada ao inside sales.",
+      "A Metropax ainda não tinha uma landing page dedicada para campanhas de Google e Meta Ads. Criei a LP de planos do zero com proposta de valor direta, prova social real, comparativo de 6 planos e formulário com pré-seleção.",
     lead:
-      "Redesign completo da landing page de campanhas pagas para qualificar leads antes da entrada no time de inside sales, elevando a geração de leads em 45% acima da média histórica.",
+      "Criação do zero da landing page de planos para campanhas pagas, pensada para aumentar a captação e entregar contexto pronto ao inside sales. Nas 4 semanas seguintes ao lançamento, a geração de leads cresceu +45% frente à base do período anterior, quando a LP ainda não existia.",
+    measurementNote:
+      "Medição: +45% na geração de leads apurados nas 4 semanas (cerca de 30 dias) seguintes ao lançamento da LP em Google e Meta Ads, comparados à base do período anterior, quando ainda não existia uma landing page dedicada. Limite de escopo: meu trabalho focou na estrutura de conversão e geração de leads; a taxa de fechamento no CRM era acompanhada apenas pelo time de inside sales.",
     sections: [
       {
         number: "01",
-        title: "Problema no funil de inside sales",
+        title: "Problema no funil de tráfego pago",
         paragraphs: [
-          "Os times de vendas e inside sales precisavam aumentar o volume de oportunidades vindas de Google e Meta Ads e receber contatos mais qualificados.",
-          "A página anterior trazia muitos leads frios e curiosos, o que exigia longo aquecimento comercial antes mesmo de o cliente entender qual plano fazia sentido para sua família.",
+          "Os times de Growth Marketing e Inside Sales precisavam aumentar o volume de leads vindos de Google e Meta Ads sem desperdiçar o tempo dos consultores com contatos sem contexto.",
+          "Até então, não existia uma landing page dedicada aos planos de assistência. Sem um destino focado em conversão e sem clareza sobre coberturas e opções, muitos contatos chegavam frios e sem saber qual plano atendia sua família.",
         ],
       },
       {
         number: "02",
-        title: "Arquitetura de conversão e decisões",
+        title: "Diagnóstico de objeções com vendas",
         paragraphs: [
-          "Na primeira dobra, priorizei uma proposta de valor direta ('Evite imprevistos financeiros!') acompanhada de um formulário objetivo que já pede o plano de interesse.",
-          "Em vez de usar um formulário genérico pedindo apenas telefone, a pré-seleção do plano filtrou contatos sem intenção real e entregou contexto pronto para o consultor de inside sales.",
-          "Ao longo da página, estruturei prova social com depoimentos reais, apresentação do clube de benefícios (Educação, Pet, Lazer e Saúde) e um comparativo visual direto dos seis planos disponíveis.",
+          "Antes de desenhar a página do zero, conversei com Growth e Inside Sales para listar as dúvidas mais frequentes nos atendimentos: receio de contratar assistência familiar e funerária pela internet, dificuldade de comparar 6 planos diferentes e desconhecimento dos benefícios usados em vida.",
+          "Esse levantamento guiou a ordem dos blocos: proposta de valor logo na abertura, provas reais de clientes, clube de benefícios no dia a dia (Saúde, Educação, Pet e Lazer) e comparação direta dos planos.",
         ],
       },
       {
         number: "03",
-        title: "Resultados medidos em produção",
+        title: "Decisões de UX, trade-offs e leitura mobile",
         paragraphs: [
-          "Logo na estreia das novas campanhas com a página integrada ao funil comercial, a média diária de leads pagos subiu 27%, alcançando crescimento de 45% frente à média histórica e pico diário 70% superior ao patamar anterior.",
+          "Na primeira dobra, juntei uma chamada direta ('Evite imprevistos financeiros!') a um formulário curto que pede a seleção do plano de interesse. A escolha foi proposital: adicionar um campo extra cria um pequeno atrito frente a pedir só telefone, mas filtra curiosos e já informa ao consultor qual plano o visitante quer conhecer.",
+          "Como a maior parte do tráfego de Meta e Google Ads vinha de celular, montei a leitura para rolar rápido na vertical: blocos curtos, depoimentos reais antes da tabela de planos para diminuir a resistência emocional e cards limpos com benefícios e CTA direto.",
+        ],
+      },
+      {
+        number: "04",
+        title: "Resultados medidos e limite de escopo",
+        paragraphs: [
+          "Nas 4 semanas (cerca de 30 dias) seguintes ao lançamento da landing page, a geração de leads cresceu 45% em relação à base do período anterior, quando a LP ainda não existia. Na estreia já houve +27%, com picos diários até 70% acima do patamar anterior.",
+          "Vale registrar um limite do projeto: não tive acesso posterior à taxa de fechamento comercial no CRM do inside sales. Minha entrega foi medida pelo ganho na captação de leads e pela clareza das informações que chegavam ao time comercial.",
         ],
       },
     ],
     metrics: [
-      { value: "+45%", label: "Geração de leads vs. média histórica" },
-      { value: "+27%", label: "Aumento imediato na média diária de leads pagos" },
-      { value: "+70%", label: "Pico diário de captação acima do patamar anterior" },
+      {
+        value: "+45%",
+        label: "Geração de leads vs. período anterior",
+        context: "Métrica principal, 4 semanas pós-lançamento (antes sem LP)",
+      },
+      {
+        value: "+70%",
+        label: "Pico diário de captação",
+        context: "Maior volume diário no período de 30 dias",
+      },
+      {
+        value: "6 planos",
+        label: "Comparativo com pré-seleção no form",
+        context: "Contexto pronto entregue ao inside sales",
+      },
+    ],
+    learnings: [
+      {
+        title: "Um campo extra bem escolhido ajuda vendas sem derrubar a conversão",
+        description:
+          "Reduzir o formulário ao mínimo nem sempre funciona melhor. Pedir o plano de interesse logo na entrada manteve a captação em alta (+45%) e evitou abordagens totalmente frias.",
+      },
+      {
+        title: "Em serviços sensíveis, prova social vem antes da tabela",
+        description:
+          "Assistência familiar e funerária gera barreira emocional. Mostrar avaliações reais de 5 estrelas e benefícios utilizáveis em vida antes do comparativo de planos reduziu a hesitação na leitura.",
+      },
+      {
+        title: "Acompanhar o CRM fecha o ciclo de conversão",
+        description:
+          "Os números de entrada confirmaram o ganho em volume de leads, mas ter acesso também à taxa de fechamento no CRM permite evoluir as próximas hipóteses olhando para receita.",
+      },
     ],
     deliverables: [
       "Figma",
       "UX/UI Design",
-      "Arquitetura de Conversão",
+      "Estrutura de Conversão",
       "Growth Marketing",
       "Integração Inside Sales",
     ],
@@ -351,7 +426,7 @@ export const SELECTED_WORKS: WorkItem[] = [
     featured: false,
     title: "Zestly",
     headline: "Zestly: landing page B2B para inteligência de dados no varejo",
-    category: "Landing Page B2B · UX/UI · Framer",
+    category: "Landing Page B2B, UX/UI e Framer",
     period: "Projeto Web",
     role: "UX/UI Designer",
     stakeholders: "Projeto autoral de produto B2B",
@@ -364,7 +439,7 @@ export const SELECTED_WORKS: WorkItem[] = [
         alt: "Primeira dobra da landing page da Zestly com proposta de valor e CTA",
         title: "Proposta de valor e primeira dobra",
         caption:
-          "Hierarquia direta para explicar a plataforma de dados de inventário e direcionar para teste gratuito e demonstração.",
+          "Hierarquia direta para explicar a plataforma de dados de inventário e levar ao teste gratuito e demonstração.",
       },
       {
         src: "/images/Autumn peak.webp",
@@ -375,22 +450,22 @@ export const SELECTED_WORKS: WorkItem[] = [
       },
     ],
     shortSummary:
-      "Arquitetura de conversão e Design System em Framer para apresentar uma plataforma B2B de inteligência de dados no varejo sazonal.",
+      "Estrutura de conversão e Design System em Framer para apresentar uma plataforma B2B de inteligência de dados no varejo sazonal.",
     lead:
-      "Landing page B2B criada para traduzir uma solução técnica de dados de inventário, e-commerce e armazém em uma narrativa escaneável orientada ao agendamento de demonstrações.",
+      "Landing page B2B criada para traduzir uma solução técnica de dados de inventário, e-commerce e armazém em uma página clara voltada ao agendamento de demonstrações.",
     sections: [
       {
         number: "01",
         title: "Desafio",
         paragraphs: [
-          "A Zestly reúne dados de inventário, e-commerce e armazém para varejistas em períodos sazonais de alta demanda. O objetivo foi transformar uma proposta técnica densa em uma página clara, escaneável e voltada para testes gratuitos.",
+          "A Zestly reúne dados de inventário, e-commerce e armazém para varejistas em períodos sazonais de alta demanda. O objetivo foi transformar uma proposta técnica densa em uma página direta e voltada para testes gratuitos.",
         ],
       },
       {
         number: "02",
         title: "Processo e entregáveis",
         paragraphs: [
-          "Fiz pesquisa de referências visuais (Be Farm Ecological, BFarm e With My Own Two Hands), wireframe focado em proposta de valor e CTAs estratégicos, Design System próprio com paleta de outono e publicação responsiva em Framer.",
+          "Pesquisei referências visuais (Be Farm Ecological, BFarm e With My Own Two Hands), montei o wireframe com foco em proposta de valor e CTAs, criei um Design System com paleta de outono e publiquei a página responsiva em Framer.",
         ],
         colorPalette: [
           { hex: "#E9B304", name: "Ouro Colheita", usage: "Acento visual e destaque", darkText: true },
@@ -399,7 +474,7 @@ export const SELECTED_WORKS: WorkItem[] = [
         ],
         typography: [
           {
-            family: "Albert Sans & Montserrat Alternates",
+            family: "Albert Sans e Montserrat Alternates",
             role: "Títulos e interface",
             sample: "Transformando dados do varejo em decisões claras",
           },
@@ -412,12 +487,12 @@ export const SELECTED_WORKS: WorkItem[] = [
       },
     ],
     metrics: [
-      { value: "B2B", label: "Arquitetura focada em agendamento de demos" },
+      { value: "B2B", label: "Página focada em agendamento de demos" },
       { value: "Framer", label: "Publicação responsiva de ponta a ponta" },
     ],
     deliverables: [
-      "Benchmark & Wireframe",
-      "Arquitetura de Conversão",
+      "Benchmark e Wireframe",
+      "Estrutura de Conversão",
       "Design System",
       "UI Alta Fidelidade",
       "Framer",
@@ -433,9 +508,9 @@ export const SELECTED_WORKS: WorkItem[] = [
     featured: false,
     title: "Henrietta's Cafe",
     headline: "Henrietta's Cafe: presença digital local e pedidos online",
-    category: "Web Design · UX/UI · HTML & SCSS",
+    category: "Web Design, UX/UI e HTML/SCSS",
     period: "Projeto Web",
-    role: "UX/UI Designer & Front-End",
+    role: "UX/UI Designer e Front-End",
     stakeholders: "Projeto web para cafeteria local (South New Jersey)",
     client: "Henrietta's Cafe",
     image: "/images/Henrietta's Mockup Desktop_Mobile.webp",
@@ -446,7 +521,7 @@ export const SELECTED_WORKS: WorkItem[] = [
         alt: "Página inicial do site Henrietta's Cafe com apresentação da marca e cardápio",
         title: "Página inicial e identidade",
         caption:
-          "Apresentação acolhedora da marca com acesso rápido a horários, localização e cardápio.",
+          "Apresentação da marca com acesso rápido a horários, localização e cardápio.",
       },
       {
         src: "/images/henrietta-s.vercel.app_order.webp",
@@ -457,7 +532,7 @@ export const SELECTED_WORKS: WorkItem[] = [
       },
     ],
     shortSummary:
-      "Presença digital responsiva em HTML e SCSS com foco em cardápio escaneável, horários e acesso rápido a pedidos online.",
+      "Site responsivo em HTML e SCSS com foco em cardápio fácil de ler, horários e acesso rápido a pedidos online.",
     lead:
       "Site responsivo desenvolvido para apresentar a cafeteria em South New Jersey, centralizar horários e cardápio e encurtar o caminho até os pedidos online e catering.",
     sections: [
@@ -465,14 +540,14 @@ export const SELECTED_WORKS: WorkItem[] = [
         number: "01",
         title: "Desafio",
         paragraphs: [
-          "A página precisava transmitir a personalidade acolhedora da cafeteria enquanto organizava conteúdos para intenções diferentes: conhecer a marca, consultar o cardápio, conferir horários e realizar pré-pedidos online.",
+          "A página precisava mostrar a identidade da cafeteria e organizar conteúdos para intenções diferentes: conhecer a casa, consultar o cardápio, conferir horários e fazer pré-pedidos online.",
         ],
       },
       {
         number: "02",
         title: "Design e implementação",
         paragraphs: [
-          "Refinei a identidade visual para o digital com contraste legível, tipografia editorial combinada com sans-serif limpa e implementação front-end responsiva em HTML e SCSS com apoio de Vibe Coding.",
+          "Ajustei a identidade visual para o digital com contraste legível, tipografia editorial combinada com sans-serif limpa e implementação front-end responsiva em HTML e SCSS com apoio de IA.",
         ],
         colorPalette: [
           { hex: "#2FA0AD", name: "Turquesa Casa", usage: "Cor principal da marca" },
@@ -500,9 +575,9 @@ export const SELECTED_WORKS: WorkItem[] = [
     deliverables: [
       "UX/UI Design",
       "Refinamento de Identidade",
-      "HTML & SCSS",
+      "HTML e SCSS",
       "Design Responsivo",
-      "Vibe Coding",
+      "Front-End com apoio de IA",
     ],
     liveUrl: "https://henrietta-s.vercel.app/",
     liveLabel: "Abrir site publicado",
@@ -512,32 +587,38 @@ export const SELECTED_WORKS: WorkItem[] = [
 
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
-    period: "Fev 2025 - Nov 2025",
-    role: "Analista de E-Commerce (foco em UX/UI)",
-    company: "Hipromed Produtos Médicos",
-    description:
-      "Estruturação do e-commerce B2C ponta a ponta: benchmark competitivo, prototipagem no Figma, CRO com Microsoft Clarity e automação de triagem (-40% tempo de espera e +30% buscas filtradas).",
-  },
-  {
-    period: "Nov 2022 - Nov 2024",
-    role: "Analista de Design (Landing Pages & Conversão)",
-    company: "Metropax (Grupo Cortel)",
-    description:
-      "Criação e otimização de landing pages voltadas a tráfego pago (Google e Meta Ads) integradas ao funil de inside sales (+45% geração de leads qualificados e +70% pico diário).",
-  },
-  {
     period: "Abr 2026 - Nov 2026",
     role: "Designer Gráfico",
     company: "SevenX Gaming",
     description:
-      "Consistência visual, banners web e pop-ups promocionais dentro das plataformas Bullsbet e Jogão, além de acompanhamento contínuo de métricas de engajamento (+36% e +59% em canais digitais).",
+      "Criação de peças para redes sociais e banners para o site, mantendo consistência visual da marca em ritmo alto de entrega. Também reportava erros e pontos de fricção do site, contribuindo para melhorias de experiência do usuário junto ao time.",
+    highlight: false,
+  },
+  {
+    period: "Fev 2025 - Nov 2025",
+    role: "Analista de E-Commerce (UX/UI)",
+    company: "Hipromed Produtos Médicos",
+    description:
+      "Estruturação do e-commerce B2C ponta a ponta: discovery, benchmark competitivo, arquitetura da informação, design system no Figma, diagnóstico no Microsoft Clarity e automação de triagem (-40% tempo de espera e -15% desistências nos primeiros 30 a 45 dias; +30% buscas filtradas em 30 dias).",
+    highlight: true,
+    caseSlug: "hipromed",
+  },
+  {
+    period: "Nov 2022 - Nov 2024",
+    role: "Analista de Design (Landing Pages e Conversão)",
+    company: "Metropax (Grupo Cortel)",
+    description:
+      "UX/UI e CRO de aquisição para campanhas de Google e Meta Ads: criação do zero da LP de planos com levantamento de objeções junto a vendas, comparativo de 6 planos e pré-qualificação integrada ao inside sales (+45% na geração de leads nas 4 semanas pós-lançamento frente à base anterior, quando a LP ainda não existia).",
+    highlight: true,
+    caseSlug: "metropax",
   },
   {
     period: "Abr 2021 - Mar 2022",
     role: "Designer Gráfico",
     company: "Super Compra do Dia",
     description:
-      "Projetos de interfaces web com foco em experiência do usuário, clareza de oferta e consistência visual para canais digitais e operações de e-commerce.",
+      "Base visual para varejo e canais digitais, com foco em clareza de oferta e consistência de marca.",
+    highlight: false,
   },
 ];
 
@@ -552,35 +633,68 @@ export const COURSES = [
   { title: "WordPress como CMS", year: "2025" },
   { title: "Front-End (HTML e CSS)", year: "2025" },
   { title: "UI Design", year: "2022" },
-  { title: "UX & Design Thinking", year: "2021" },
+  { title: "UX e Design Thinking", year: "2021" },
   { title: "Design Emocional", year: "2021" },
 ];
 
-export const TOOLS = [
-  "Figma",
-  "Design System",
-  "Prototipação",
-  "Wireframe",
-  "Arquitetura da Informação",
-  "CRO",
-  "Testes A/B",
-  "HTML5",
-  "CSS3",
-  "RD Station",
-  "WordPress",
-  "Elementor",
-  "Google Analytics",
-  "Microsoft Clarity",
-  "Hotjar",
-  "Claude",
-  "Gemini · Antigravity",
-  "ChatGPT",
-  "Vibe Coding",
-  "MCP",
-  "Adobe Photoshop",
-  "Adobe Illustrator",
-  "Adobe Premiere",
+export const TOOL_GROUPS: ToolGroup[] = [
+  {
+    category: "Produto e CRO",
+    context: "Conversão, hipóteses e funil comercial",
+    items: [
+      "CRO",
+      "Arquitetura da Informação",
+      "Testes A/B",
+      "Funil de Conversão",
+      "RD Station",
+    ],
+  },
+  {
+    category: "Pesquisa e Dados",
+    context: "Mapas de calor, gravações de sessão e benchmark",
+    items: [
+      "Microsoft Clarity",
+      "Hotjar",
+      "Google Analytics",
+      "Benchmark Competitivo",
+    ],
+  },
+  {
+    category: "Design e Sistemas",
+    context: "Do wireframe ao protótipo navegável e identidade visual",
+    items: [
+      "Figma",
+      "Design System",
+      "Prototipação",
+      "Wireframe",
+      "Adobe Photoshop",
+      "Adobe Illustrator",
+    ],
+  },
+  {
+    category: "Front-end e Publicação",
+    context: "Entrega direta em produção e alinhamento com dev",
+    items: [
+      "HTML5 e CSS3/SCSS",
+      "WordPress e Elementor",
+      "Framer",
+    ],
+  },
+  {
+    category: "IA no Fluxo de Trabalho",
+    context: "Apoio em prototipação, front-end, pesquisa e geração visual",
+    items: [
+      "Claude",
+      "Gemini/Antigravity",
+      "ChatGPT",
+      "Muse",
+      "Magnific (Freepik)",
+      "Integrações via MCP",
+    ],
+  },
 ];
+
+export const TOOLS = TOOL_GROUPS.flatMap((group) => group.items);
 
 export function getWorkBySlug(slug: string): WorkItem | undefined {
   return SELECTED_WORKS.find((item) => item.slug === slug);

@@ -63,28 +63,28 @@ export function CaseStudy() {
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
             <Link
               to="/"
-              className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-stroke bg-surface px-4 py-2 text-sm font-medium text-[#9BC0E6] transition-all duration-200 hover:-translate-x-0.5 hover:border-[#89AACC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              className="ui-press group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-stroke bg-surface px-4 py-2 text-sm font-medium text-[#9BC0E6] hover:border-[#89AACC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
             >
               <ArrowLeft
-                className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5"
+                className="h-4 w-4 transition-transform duration-150 ease-out-ui group-hover:-translate-x-0.5"
                 aria-hidden="true"
               />
               <span>Voltar para Home</span>
             </Link>
 
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+            <span className="text-xs font-medium text-muted">
               {work.category}
             </span>
           </div>
 
           <div className="border-b border-stroke pb-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9BC0E6]">
-              {work.role} · {work.period}
+            <p className="text-sm font-medium text-[#9BC0E6]">
+              {work.role} ({work.period})
             </p>
             <h1 className="mt-3 break-words font-display text-3xl sm:text-5xl md:text-6xl font-bold leading-[1.08] tracking-tight text-text-primary">
               {work.headline}
             </h1>
-            <p className="mt-5 max-w-3xl text-base sm:text-lg leading-relaxed text-muted">
+            <p className="mt-5 max-w-[65ch] text-base sm:text-lg leading-relaxed text-muted">
               {work.lead}
             </p>
 
@@ -94,11 +94,11 @@ export function CaseStudy() {
                   href={work.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full bg-text-primary px-5 py-3 text-sm font-semibold text-bg transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                  className="ui-press group inline-flex items-center gap-2 rounded-full bg-text-primary px-5 py-3 text-sm font-semibold text-bg hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                 >
                   <span>{work.liveLabel ?? "Abrir projeto"}</span>
                   <ArrowUpRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="h-4 w-4 transition-transform duration-150 ease-out-ui group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
                   />
                 </a>
@@ -107,13 +107,13 @@ export function CaseStudy() {
 
             <dl className="mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-stroke bg-surface p-5 sm:grid-cols-3 sm:p-6">
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9BC0E6]">
+                <dt className="text-xs font-medium text-[#9BC0E6]">
                   Meu papel
                 </dt>
                 <dd className="mt-1 text-sm text-text-primary">{work.role}</dd>
               </div>
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9BC0E6]">
+                <dt className="text-xs font-medium text-[#9BC0E6]">
                   Stakeholders
                 </dt>
                 <dd className="mt-1 text-sm text-text-primary">
@@ -121,7 +121,7 @@ export function CaseStudy() {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9BC0E6]">
+                <dt className="text-xs font-medium text-[#9BC0E6]">
                   Cliente e período
                 </dt>
                 <dd className="mt-1 text-sm text-text-primary">
@@ -138,7 +138,7 @@ export function CaseStudy() {
             >
               <h2
                 id="case-kpis-heading"
-                className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9BC0E6]"
+                className="font-display text-xl sm:text-2xl font-bold text-text-primary"
               >
                 Resultados principais
               </h2>
@@ -151,12 +151,22 @@ export function CaseStudy() {
                     <p className="font-display text-3xl font-bold text-[#9BC0E6]">
                       {metric.value}
                     </p>
-                    <p className="mt-2 text-sm leading-snug text-muted">
+                    <p className="mt-2 text-sm font-medium leading-snug text-text-primary">
                       {metric.label}
                     </p>
+                    {metric.context && (
+                      <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                        {metric.context}
+                      </p>
+                    )}
                   </li>
                 ))}
               </ul>
+              {work.measurementNote && (
+                <p className="mt-4 rounded-xl border border-stroke bg-surface/60 px-4 py-3 text-xs sm:text-sm leading-relaxed text-muted">
+                  {work.measurementNote}
+                </p>
+              )}
             </section>
           )}
 
@@ -167,7 +177,7 @@ export function CaseStudy() {
                 aria-labelledby={`section-${section.number}`}
                 className="rounded-2xl border border-stroke bg-surface p-6 sm:p-8"
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9BC0E6]">
+                <p className="text-xs font-medium text-[#9BC0E6]">
                   Etapa {section.number}
                 </p>
                 <h2
@@ -177,7 +187,7 @@ export function CaseStudy() {
                   {section.title}
                 </h2>
 
-                <div className="mt-4 space-y-4">
+                <div className="mt-4 max-w-[68ch] space-y-4">
                   {section.paragraphs.map((paragraph, idx) => (
                     <p
                       key={idx}
@@ -205,7 +215,7 @@ export function CaseStudy() {
                             type="button"
                             onClick={() => handleCopyHex(swatch.hex)}
                             aria-label={`Copiar código hexadecimal ${swatch.hex} (${swatch.name})`}
-                            className="group flex flex-col overflow-hidden rounded-xl border border-stroke bg-bg text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#89AACC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+                            className="ui-press group flex flex-col overflow-hidden rounded-xl border border-stroke bg-bg text-left hover:border-[#89AACC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
                           >
                             <div
                               style={{ backgroundColor: swatch.hex }}
@@ -290,12 +300,9 @@ export function CaseStudy() {
               className="space-y-6 border-t border-stroke py-12"
             >
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9BC0E6]">
-                  Telas e entregas visuais
-                </p>
                 <h2
                   id="case-visuals-heading"
-                  className="mt-2 font-display text-2xl sm:text-3xl font-bold text-text-primary"
+                  className="font-display text-2xl sm:text-3xl font-bold text-text-primary"
                 >
                   Interfaces em produção
                 </h2>
@@ -332,6 +339,7 @@ export function CaseStudy() {
 
               {work.fullHomeImage && (
                 <ExpandableFullPage
+                  key={work.slug}
                   src={work.fullHomeImage}
                   alt={work.fullHomeAlt ?? `Interface completa de ${work.title}`}
                   label={work.fullPageLabel}
@@ -349,26 +357,20 @@ export function CaseStudy() {
               aria-labelledby="case-learnings-heading"
               className="border-t border-stroke py-12"
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9BC0E6]">
-                Reflexões finais
-              </p>
               <h2
                 id="case-learnings-heading"
-                className="mt-2 font-display text-2xl sm:text-3xl font-bold text-text-primary"
+                className="font-display text-2xl sm:text-3xl font-bold text-text-primary"
               >
                 O que aprendi com esse projeto
               </h2>
 
               <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
-                {work.learnings.map((item, idx) => (
+                {work.learnings.map((item) => (
                   <article
                     key={item.title}
                     className="rounded-2xl border border-stroke bg-surface p-6"
                   >
-                    <p className="font-mono text-xs font-semibold text-[#9BC0E6]">
-                      0{idx + 1}
-                    </p>
-                    <h3 className="mt-2 font-display text-lg font-bold leading-snug text-text-primary">
+                    <h3 className="font-display text-lg font-bold leading-snug text-text-primary">
                       {item.title}
                     </h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-muted">
@@ -386,7 +388,7 @@ export function CaseStudy() {
           >
             <h2
               id="deliverables-heading"
-              className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9BC0E6]"
+              className="font-display text-lg font-bold text-text-primary"
             >
               Entregáveis e ferramentas
             </h2>
@@ -394,12 +396,49 @@ export function CaseStudy() {
               {work.deliverables.map((item) => (
                 <li
                   key={item}
-                  className="rounded-full border border-stroke bg-surface px-3.5 py-1.5 text-xs sm:text-sm font-medium text-text-primary"
+                  className="rounded-lg border border-stroke bg-surface px-3.5 py-1.5 text-xs sm:text-sm font-medium text-text-primary"
                 >
                   {item}
                 </li>
               ))}
             </ul>
+          </section>
+
+          <section
+            aria-labelledby="case-cta-heading"
+            className="mt-6 rounded-2xl border border-stroke bg-surface p-6 sm:p-8"
+          >
+            <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
+              <div className="max-w-xl">
+                <h2
+                  id="case-cta-heading"
+                  className="font-display text-2xl font-bold text-text-primary"
+                >
+                  Quer conversar sobre este projeto?
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  Posso mostrar o processo completo e conversar sobre como contribuir no seu time.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={`mailto:${PROFILE.email}?subject=Contato%20sobre%20o%20case%20${encodeURIComponent(work.title)}`}
+                  className="ui-press inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full bg-text-primary px-5 py-2.5 text-sm font-semibold text-bg hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                >
+                  <span>Enviar e-mail</span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ui-press inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full border border-stroke bg-bg px-5 py-2.5 text-sm font-medium text-text-primary hover:border-[#89AACC] hover:text-[#9BC0E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+                >
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </section>
 
           <nav
@@ -408,7 +447,7 @@ export function CaseStudy() {
           >
             <Link
               to="/"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full py-2 text-sm font-medium text-muted transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full py-2 text-sm font-medium text-muted transition-colors duration-150 hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Voltar para todos os cases</span>
@@ -417,11 +456,11 @@ export function CaseStudy() {
             {nextWork && (
               <Link
                 to={`/case/${nextWork.slug}`}
-                className="group inline-flex min-h-[44px] max-w-full items-center justify-center gap-2 rounded-full bg-text-primary px-5 py-3 text-center text-sm font-semibold text-bg transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111922]"
+                className="ui-press group inline-flex min-h-[44px] max-w-full items-center justify-center gap-2 rounded-full bg-text-primary px-5 py-3 text-center text-sm font-semibold text-bg hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111922]"
               >
                 <span>Próximo case: {nextWork.title}</span>
                 <ArrowRight
-                  className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+                  className="h-4 w-4 shrink-0 transition-transform duration-150 ease-out-ui group-hover:translate-x-1"
                   aria-hidden="true"
                 />
               </Link>
